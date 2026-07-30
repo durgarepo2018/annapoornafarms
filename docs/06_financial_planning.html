@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapoornafarams — Financial Balance Planner</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f4ef; color: #2d2a26; font-size: 14px; }
+:root {
+  --gd:#2d5a27; --gm:#4a8c42; --gp:#e8f5e4;
+  --am:#c47c1a; --al:#fdf3e0;
+  --bu:#1a5fa8; --bul:#e3eef8;
+  --re:#b53a2f; --rl:#fdecea;
+  --pu:#6b3fa0; --pul:#f0ebfa;
+  --gr:#f0ece6; --bo:#ddd5c8; --mu:#7a7060;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 16px; }
+
+/* Header */
+.hdr { background: linear-gradient(135deg, #1a3d5c 0%, #2d5a27 100%); color: white; border-radius: 14px; padding: 22px 26px; margin-bottom: 14px; }
+.hdr h1 { font-size: 17px; font-weight: 800; }
+.hdr .sub { font-size: 12px; opacity: 0.8; margin-top: 3px; }
+.kpi-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.kpi { background: rgba(255,255,255,0.18); border-radius: 8px; padding: 10px 14px; min-width: 110px; }
+.kpi-v { font-size: 17px; font-weight: 900; }
+.kpi-l { font-size: 10px; opacity: 0.8; margin-top: 2px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 5px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab { padding: 7px 16px; border-radius: 7px; cursor: pointer; font-size: 12.5px; font-weight: 700; background: white; border: 1.5px solid var(--bo); color: var(--mu); transition: all 0.15s; }
+.tab:hover { border-color: var(--gm); color: var(--gd); }
+.tab.active { background: var(--gd); color: white; border-color: var(--gd); }
+.pane { display: none; }
+.pane.active { display: block; }
+
+/* Grid */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:680px) { .g2 { grid-template-columns: 1fr; } }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media(max-width:680px) { .g3 { grid-template-columns: 1fr; } }
+
+/* Cards */
+.card { background: white; border-radius: 11px; border: 1.5px solid var(--bo); padding: 16px 18px; margin-bottom: 12px; }
+.ct { font-size: 13px; font-weight: 800; color: var(--gd); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+/* Expense table */
+.exp-table { width: 100%; border-collapse: collapse; }
+.exp-table th { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--mu); padding: 6px 8px; border-bottom: 1.5px solid var(--bo); text-align: left; }
+.exp-table td { padding: 7px 8px; border-bottom: 1px solid var(--gr); vertical-align: middle; }
+.exp-table .tfoot-row td { font-weight: 800; background: var(--gp); color: var(--gd); border-top: 2px solid var(--gm); padding: 9px 8px; }
+.exp-input { border: 1.5px solid var(--bo); border-radius: 6px; padding: 4px 8px; font-size: 13px; font-weight: 700; width: 120px; text-align: right; font-family: inherit; color: #2d2a26; background: #fafaf8; }
+.exp-input:focus { outline: none; border-color: var(--gm); background: white; }
+.bar-wrap { width: 90px; height: 8px; background: #e8e4de; border-radius: 4px; overflow: hidden; display: inline-block; vertical-align: middle; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s; }
+.pct-lbl { font-size: 10.5px; color: var(--mu); display: inline-block; width: 32px; text-align: right; }
+
+/* Calc rows */
+.cr { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--gr); font-size: 12.5px; }
+.cr:last-child { border-bottom: none; }
+.cr .lbl { color: #3a3630; }
+.cr .val { font-weight: 700; }
+.cr.minus .val { color: var(--re); }
+.cr.plus .val { color: var(--gd); }
+.cr.total { background: var(--gp); margin: 3px -18px; padding: 8px 18px; border-bottom: none; }
+.cr.total .lbl { font-weight: 800; color: var(--gd); }
+.cr.total .val { font-weight: 900; color: var(--gd); font-size: 15px; }
+.cr.subtotal { background: var(--gr); margin: 2px -18px; padding: 7px 18px; border-bottom: none; }
+.cr.subtotal .lbl { font-weight: 700; }
+.cr.subtotal .val { font-weight: 800; font-size: 13.5px; }
+
+/* Balance box */
+.bal-box { border-radius: 10px; border: 2px solid; padding: 14px 16px; margin-top: 12px; }
+.bal-box.green { border-color: var(--gm); background: var(--gp); }
+.bal-box.red { border-color: var(--re); background: var(--rl); }
+.bal-box.yellow { border-color: var(--am); background: var(--al); }
+.bal-v { font-size: 24px; font-weight: 900; }
+.bal-l { font-size: 12px; margin-top: 4px; line-height: 1.5; }
+
+/* Inputs */
+.inp-grp { margin-bottom: 12px; }
+.inp-lbl { font-size: 11px; font-weight: 700; color: var(--mu); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.inp { border: 1.5px solid var(--bo); border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 700; width: 100%; font-family: inherit; color: #2d2a26; background: white; }
+.inp:focus { outline: none; border-color: var(--gm); }
+select.inp { cursor: pointer; }
+
+/* Phase btns */
+.phase-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.ph-btn { padding: 7px 14px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 700; border: 1.5px solid var(--bo); color: var(--mu); background: white; transition: all 0.15s; }
+.ph-btn:hover { border-color: var(--bu); color: var(--bu); }
+.ph-btn.active { background: var(--bu); color: white; border-color: var(--bu); }
+
+/* Stat tiles */
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.st { background: white; border: 1.5px solid var(--bo); border-radius: 9px; padding: 11px 14px; flex: 1; min-width: 100px; }
+.st-v { font-size: 20px; font-weight: 800; }
+.st-l { font-size: 10.5px; color: var(--mu); margin-top: 2px; line-height: 1.4; }
+.st.g .st-v { color: var(--gd); }
+.st.r .st-v { color: var(--re); }
+.st.b .st-v { color: var(--bu); }
+.st.a .st-v { color: var(--am); }
+
+/* Target rows */
+.tgt-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--gr); font-size: 12px; gap: 6px; flex-wrap: wrap; }
+.tgt-row:last-child { border-bottom: none; }
+
+/* Timeline table */
+.tl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tl th { background: var(--gd); color: white; padding: 7px 10px; text-align: right; font-size: 11px; white-space: nowrap; }
+.tl th:first-child { text-align: left; border-radius: 4px 0 0 0; }
+.tl th:last-child { border-radius: 0 4px 0 0; }
+.tl td { padding: 7px 10px; border-bottom: 1px solid var(--bo); text-align: right; }
+.tl td:first-child { text-align: left; font-weight: 700; }
+.tl tr.yr-hdr td { background: var(--gr); font-weight: 800; font-size: 11.5px; color: #2d2a26; }
+.pos { color: var(--gd); font-weight: 800; }
+.neg { color: var(--re); font-weight: 800; }
+.neu { color: var(--am); font-weight: 800; }
+
+/* Pill */
+.pill { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10.5px; font-weight: 700; }
+.pill.g { background: var(--gp); color: var(--gd); }
+.pill.r { background: var(--rl); color: var(--re); }
+.pill.y { background: var(--al); color: var(--am); }
+.pill.b { background: var(--bul); color: var(--bu); }
+
+/* Tips */
+.tip { background: var(--gp); border-left: 3px solid var(--gm); border-radius: 0 7px 7px 0; padding: 9px 12px; font-size: 11.5px; color: #1e3a1c; margin-top: 8px; line-height: 1.6; }
+.warn { background: var(--al); border-left: 3px solid var(--am); border-radius: 0 7px 7px 0; padding: 9px 12px; font-size: 11.5px; color: #5a4010; margin-top: 8px; line-height: 1.6; }
+.info { background: var(--bul); border-left: 3px solid var(--bu); border-radius: 0 7px 7px 0; padding: 9px 12px; font-size: 11.5px; color: #0d2e5c; margin-top: 8px; line-height: 1.6; }
+
+/* Section heading in card */
+.sec { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--mu); margin: 14px 0 8px; }
+.sec:first-child { margin-top: 0; }
+
+/* Milestone cards */
+.ms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media(max-width:580px) { .ms-grid { grid-template-columns: 1fr; } }
+.ms-card { border-radius: 9px; padding: 14px; }
+.ms-card.r { background: var(--rl); }
+.ms-card.y { background: var(--al); }
+.ms-card.g { background: var(--gp); }
+.ms-card.b { background: var(--bul); }
+.ms-icon { font-size: 22px; }
+.ms-title { font-size: 13px; font-weight: 800; margin-top: 6px; }
+.ms-body { font-size: 11.5px; margin-top: 5px; line-height: 1.6; color: #3a3630; }
+</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Financial Balance Planner — USA Income versus India personal expenses and Annapoornafarams business investment</h2>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="hdr">
+  <h1>💰 Financial Balance Planner — USA Income vs India Life + Business</h1>
+  <div class="sub">How your US salary covers India personal expenses + Annapoornafarams investment · All amounts in ₹ unless stated</div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-v" id="kpi-personal">₹3,15,000</div><div class="kpi-l">Monthly Personal (India)</div></div>
+    <div class="kpi"><div class="kpi-v" id="kpi-biz">₹1,70,000</div><div class="kpi-l">Business Drain · Phase 1</div></div>
+    <div class="kpi"><div class="kpi-v" id="kpi-total">₹4,85,000</div><div class="kpi-l">Total Monthly Need</div></div>
+    <div class="kpi"><div class="kpi-v" id="kpi-usd">$5,774</div><div class="kpi-l">USD Equivalent</div></div>
+    <div class="kpi"><div class="kpi-v">₹25–30L</div><div class="kpi-l">One-time Equity to Invest</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab('personal',this)">🏠 Personal Budget</div>
+  <div class="tab" onclick="showTab('business',this)">💼 Business Monthly</div>
+  <div class="tab" onclick="showTab('income',this)">💰 Income Calculator</div>
+  <div class="tab" onclick="showTab('timeline',this)">📅 Year-by-Year Plan</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TAB 1: PERSONAL BUDGET                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="pane-personal" class="pane active">
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="ct">🏠 Monthly Personal Expenses — India (₹)</div>
+        <div class="warn" style="margin-bottom:12px"><strong>All amounts are editable.</strong> Click any ₹ figure to change it — totals update live.</div>
+        <table class="exp-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Category</th>
+              <th style="text-align:right">Monthly (₹)</th>
+              <th>Share</th>
+            </tr>
+          </thead>
+          <tbody id="exp-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td class="tfoot-row" colspan="2"><strong>Total Monthly Personal Need</strong></td>
+              <td class="tfoot-row" style="text-align:right"><strong id="exp-total">₹3,15,000</strong></td>
+              <td class="tfoot-row"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ct">📊 Expense Breakdown</div>
+        <div id="pie-chart"></div>
+        <div style="margin-top:14px">
+          <div class="sec">USD Equivalent</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <span style="font-size:11px;color:var(--mu)">₹ per $1</span>
+            <input type="range" id="fx-slider" min="80" max="92" value="84" style="flex:1;accent-color:var(--gd)" oninput="fxRate=+this.value;document.getElementById('fx-lbl').textContent=this.value;refreshAll()">
+            <span id="fx-lbl" style="font-size:13px;font-weight:800;color:var(--bu);width:24px">84</span>
+          </div>
+          <div class="cr"><span class="lbl">Monthly personal (₹)</span><span class="val" id="pers-inr">₹3,15,000</span></div>
+          <div class="cr plus"><span class="lbl">Monthly in USD</span><span class="val" id="pers-usd">$3,750</span></div>
+          <div class="cr plus"><span class="lbl">Annual in USD</span><span class="val" id="pers-usd-yr">$45,000</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">📋 Quarterly & Annual Summary</div>
+        <div class="cr"><span class="lbl">Monthly total</span><span class="val" id="sum-mo">₹3,15,000</span></div>
+        <div class="cr"><span class="lbl">Quarterly (3 months)</span><span class="val" id="sum-q">₹9,45,000</span></div>
+        <div class="cr"><span class="lbl">Annual personal spend</span><span class="val" id="sum-yr">₹37,80,000</span></div>
+        <div class="cr plus"><span class="lbl">Annual in USD</span><span class="val" id="sum-yr-usd">$45,000</span></div>
+        <div class="tip" style="margin-top:10px">
+          Biggest line: <strong id="top1">Kids Education (₹75,000 · 24%)</strong><br>
+          Second: <strong id="top2">Car (₹30,000 · 10%)</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TAB 2: BUSINESS MONTHLY                                 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="pane-business" class="pane">
+  <div class="stats">
+    <div class="st r"><div class="st-v">₹2,11,000</div><div class="st-l">Avg biz costs/month<br>(Year 1 full)</div></div>
+    <div class="st a"><div class="st-v">Month 15–18</div><div class="st-l">Business breaks<br>even operationally</div></div>
+    <div class="st g"><div class="st-v">₹3–4L</div><div class="st-l">Business net income<br>Year 3+</div></div>
+    <div class="st b"><div class="st-v">₹25–30L</div><div class="st-l">Personal equity to<br>invest (one-time)</div></div>
+  </div>
+
+  <div class="phase-row">
+    <div class="ph-btn active" onclick="showPhase(1,this)">Phase 1: Build (M1–6)</div>
+    <div class="ph-btn" onclick="showPhase(2,this)">Phase 2: Grow (M7–18)</div>
+    <div class="ph-btn" onclick="showPhase(3,this)">Phase 3: Profit (M19+)</div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="card" id="phase-card"><!-- filled by JS --></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ct">🏦 One-time Equity Investment (from Savings)</div>
+        <div style="font-size:12px;color:#3a3630;line-height:1.7;margin-bottom:8px">
+          This is a <strong>one-time capital contribution</strong> from your existing savings — not monthly income. Bank loans cover the larger portion.
+        </div>
+        <div class="cr"><span class="lbl">City hub setup (reno + fittings)</span><span class="val minus">₹5–8L</span></div>
+        <div class="cr"><span class="lbl">Initial working capital buffer</span><span class="val minus">₹5–7L</span></div>
+        <div class="cr"><span class="lbl">Margin money on bank loan (15–20%)</span><span class="val minus">₹10–15L</span></div>
+        <div class="cr subtotal"><span class="lbl">Personal equity needed</span><span class="val">₹20–30L</span></div>
+        <div class="cr plus"><span class="lbl">Bank loan (PMFME + AIF + CGTMSE)</span><span class="val">₹60–80L</span></div>
+        <div class="cr total"><span class="lbl">Total project capital</span><span class="val">₹80–110L</span></div>
+        <div class="tip">Govt subsidies (₹28–40L) reduce your effective equity outlay to <strong>₹10–15L net</strong> — but arrive 6–12 months later. Plan to front the full ₹20–30L first.</div>
+      </div>
+      <div class="card">
+        <div class="ct">📊 Revenue vs Cost — Month by Month</div>
+        <div id="biz-chart"></div>
+        <div class="warn" style="margin-top:8px">Break-even is <strong>Month 15–18</strong>. Before that, your USA salary bridges the gap.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TAB 3: INCOME CALCULATOR                                -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="pane-income" class="pane">
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="ct">🇺🇸 Your USA Income & Expenses</div>
+        <div class="sec">Income</div>
+        <div class="inp-grp">
+          <div class="inp-lbl">Monthly Gross Salary (USD)</div>
+          <input type="number" class="inp" id="i-gross" value="10000" oninput="calcIncome()" placeholder="e.g. 10000">
+        </div>
+        <div class="inp-grp">
+          <div class="inp-lbl">Effective Tax Rate (%)</div>
+          <input type="number" class="inp" id="i-tax" value="30" min="0" max="50" oninput="calcIncome()">
+        </div>
+        <div class="sec">Monthly US Expenses (USD)</div>
+        <div class="inp-grp">
+          <div class="inp-lbl">Food + Utilities + Groceries</div>
+          <input type="number" class="inp" id="i-food" value="1500" oninput="calcIncome()">
+        </div>
+        <div class="inp-grp">
+          <div class="inp-lbl">Health Insurance (your share)</div>
+          <input type="number" class="inp" id="i-health" value="400" oninput="calcIncome()">
+        </div>
+        <div class="inp-grp">
+          <div class="inp-lbl">Other US Expenses</div>
+          <input type="number" class="inp" id="i-other" value="500" oninput="calcIncome()">
+        </div>
+        <div class="sec">Settings</div>
+        <div class="inp-grp">
+          <div class="inp-lbl">Exchange Rate (₹ per $1)</div>
+          <input type="number" class="inp" id="i-fx" value="84" step="0.5" oninput="fxRate=+this.value;document.getElementById('fx-slider').value=this.value;document.getElementById('fx-lbl').textContent=this.value;calcIncome()">
+        </div>
+        <div class="inp-grp">
+          <div class="inp-lbl">Business Phase to Plan For</div>
+          <select class="inp" id="i-phase" onchange="calcIncome()">
+            <option value="1">Phase 1 — Build (Month 1–6) · Heaviest drain</option>
+            <option value="2">Phase 2 — Grow (Month 7–18)</option>
+            <option value="3">Phase 3 — Profit (Month 19+)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ct">📊 Monthly Cash Flow Waterfall</div>
+        <div class="sec">USA INCOME</div>
+        <div class="cr"><span class="lbl">Gross monthly salary</span><span class="val" id="r-gross">$10,000</span></div>
+        <div class="cr minus"><span class="lbl">Less: income tax</span><span class="val" id="r-tax">−$3,000</span></div>
+        <div class="cr subtotal"><span class="lbl">Net take-home (USD)</span><span class="val" id="r-net">$7,000</span></div>
+        <div class="sec">US MONTHLY EXPENSES</div>
+        <div class="cr minus"><span class="lbl">Food + utilities</span><span class="val" id="r-food">−$1,500</span></div>
+        <div class="cr minus"><span class="lbl">Health insurance</span><span class="val" id="r-health">−$400</span></div>
+        <div class="cr minus"><span class="lbl">Other US expenses</span><span class="val" id="r-other">−$500</span></div>
+        <div class="cr subtotal"><span class="lbl">Available to remit to India</span><span class="val" id="r-remit">$4,600</span></div>
+        <div class="cr plus"><span class="lbl">In Indian Rupees (at ₹<span id="r-fx">84</span>/$)</span><span class="val" id="r-inr">₹3,86,400</span></div>
+        <div class="sec">INDIA MONTHLY NEEDS</div>
+        <div class="cr minus"><span class="lbl">Personal expenses</span><span class="val" id="r-pers">−₹3,15,000</span></div>
+        <div class="cr minus"><span class="lbl" id="r-biz-lbl">Business drain (Phase 1)</span><span class="val" id="r-biz">−₹1,70,000</span></div>
+        <div class="cr plus" id="r-biz-sur-row" style="display:none"><span class="lbl">Business surplus (helps you)</span><span class="val" id="r-biz-sur">+₹0</span></div>
+        <div class="cr total"><span class="lbl">Total India monthly need</span><span class="val" id="r-need">₹4,85,000</span></div>
+        <div id="bal-box" class="bal-box red" style="margin-top:12px">
+          <div class="bal-v" id="bal-v">−₹98,600</div>
+          <div class="bal-l" id="bal-l">Monthly shortfall — increase salary or reduce US expenses</div>
+        </div>
+        <div id="coverage-note" class="warn" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="ct">🎯 Salary Scenarios — What You Need</div>
+        <div id="sal-targets"></div>
+        <div id="sal-tip" class="tip" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TAB 4: YEAR-BY-YEAR PLAN                               -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="pane-timeline" class="pane">
+  <div class="card">
+    <div class="ct">📅 Year-by-Year Financial Projection</div>
+    <div class="info" style="margin-bottom:12px">
+      Uses your inputs from Income Calculator tab. Defaults: $10K/month gross, 30% tax, ₹84/$ exchange rate. Revenue grows as business scales.
+    </div>
+    <div style="overflow-x:auto">
+      <table class="tl" id="yr-table"></table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">🔮 Key Financial Milestones</div>
+    <div class="ms-grid" id="milestones"></div>
+  </div>
+  <div class="card">
+    <div class="ct">💡 Key Insights</div>
+    <div id="insights"></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ─── DATA ────────────────────────────────────────────────
+const EXPENSES = [
+  { id:'maintenance', label:'Community Maintenance', icon:'🏠', val:10000,  color:'#1a5fa8' },
+  { id:'car',         label:'Car (EMI + Fuel)',      icon:'🚗', val:30000,  color:'#c47c1a' },
+  { id:'parents',     label:'Parents Support',       icon:'👨‍👩‍', val:20000,  color:'#6b4226' },
+  { id:'kids',        label:'Kids Education',        icon:'📚', val:75000,  color:'#6b3fa0' },
+  { id:'food',        label:'Food & Groceries',      icon:'🥗', val:30000,  color:'#2d5a27' },
+  { id:'other',       label:'Other Expenses',        icon:'💳', val:30000,  color:'#1a7a6e' },
+  { id:'parties',     label:'Parties & Functions',   icon:'🎉', val:30000,  color:'#b53a2f' },
+  { id:'home',        label:'House Maintenance + Medical', icon:'🏥', val:30000, color:'#4a8c42' },
+  { id:'travel',      label:'Travel',                icon:'✈️', val:30000,  color:'#c9156b' },
+  { id:'insurance',   label:'Insurance Premiums',    icon:'🛡️', val:30000,  color:'#5a6a8c' },
+];
+
+const PHASES = {
+  1: {
+    label: 'Phase 1: Build (Month 1–6)',
+    desc: 'Setting up city hub, oil mills, cow unit. Revenue just starting. Heaviest drain on personal finances.',
+    items: [
+      { l:'Farm manager + helper salaries', v:40000 },
+      { l:'Farm inputs + utilities + fodder', v:15000 },
+      { l:'City hub rent', v:35000 },
+      { l:'City hub utilities + packaging', v:20000 },
+      { l:'Marketing + platform + subscriptions', v:10000 },
+      { l:'Loan EMI (avg — starts Month 4)', v:40000 },
+      { l:'Working capital buffer', v:30000 },
+    ],
+    revenue: 20000,
+  },
+  2: {
+    label: 'Phase 2: Grow (Month 7–18)',
+    desc: 'Revenue ramping steadily. Full EMI running. Operations in rhythm.',
+    items: [
+      { l:'Farm manager + helper salaries', v:40000 },
+      { l:'Farm inputs + utilities + fodder', v:15000 },
+      { l:'City hub rent', v:35000 },
+      { l:'City hub utilities + packaging', v:25000 },
+      { l:'Marketing + platform + subscriptions', v:15000 },
+      { l:'Loan EMI (full ₹76K)', v:76000 },
+      { l:'Working capital', v:25000 },
+    ],
+    revenue: 130000,
+  },
+  3: {
+    label: 'Phase 3: Profit (Month 19+)',
+    desc: 'Business cash flow positive. Revenue exceeds costs. Generates surplus income for you.',
+    items: [
+      { l:'Farm manager + helper salaries', v:45000 },
+      { l:'Farm inputs + utilities + fodder', v:18000 },
+      { l:'City hub rent + utilities', v:55000 },
+      { l:'Packaging + marketing + platform', v:30000 },
+      { l:'Loan EMI', v:76000 },
+      { l:'Working capital + misc', v:20000 },
+    ],
+    revenue: 320000,
+  },
+};
+
+let fxRate = 84;
+let currentPhase = 1;
+
+// Month-by-month business revenue model
+function bRevenue(m) {
+  if (m <= 3) return 0;
+  if (m <= 6)  return 20000 + (m-4)*10000;
+  if (m <= 12) return 60000 + (m-7)*20000;
+  if (m <= 18) return 180000 + (m-13)*20000;
+  if (m <= 24) return 300000 + (m-19)*15000;
+  if (m <= 36) return 380000 + (m-25)*8000;
+  return 476000 + (m-37)*5000;
+}
+
+function bCost(m) {
+  const emi = m >= 4 ? 76000 : 0;
+  const ops = m <= 6 ? 110000 : m <= 18 ? 135000 : 168000;
+  return ops + emi;
+}
+
+function personalTotal() { return EXPENSES.reduce((s,e)=>s+e.val, 0); }
+
+// ─── FORMAT ──────────────────────────────────────────────
+function fmt(n) { return Math.abs(Math.round(n)).toLocaleString('en-IN'); }
+function fmtL(n) { return n>=100000 ? (n/100000).toFixed(1)+'L' : fmt(n); }
+function fmtK(n) { return n>=1000 ? (n/1000).toFixed(0)+'K' : fmt(n); }
+
+// ─── TAB SWITCHING ───────────────────────────────────────
+function showTab(name, el) {
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pane-'+name).classList.add('active');
+  el.classList.add('active');
+  if (name==='timeline') renderTimeline();
+}
+
+// ─── EXPENSE TABLE ───────────────────────────────────────
+function renderExpenses() {
+  const total = personalTotal();
+  const tbody = document.getElementById('exp-tbody');
+  tbody.innerHTML = EXPENSES.map(e => {
+    const pct = total>0 ? (e.val/total*100) : 0;
+    return `<tr>
+      <td style="font-size:17px">${e.icon}</td>
+      <td style="font-size:12.5px;font-weight:600">${e.label}</td>
+      <td style="text-align:right">
+        <input class="exp-input" type="number" value="${e.val}"
+          oninput="EXPENSES.find(x=>x.id==='${e.id}').val=+this.value||0;refreshAll()">
+      </td>
+      <td>
+        <div style="display:flex;align-items:center;gap:4px">
+          <div class="bar-wrap"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${e.color}"></div></div>
+          <span class="pct-lbl">${pct.toFixed(0)}%</span>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderPie() {
+  const total = personalTotal();
+  let offset = 0;
+  const cx=70, cy=70, r=60;
+  const slices = EXPENSES.map(e => {
+    const pct = total>0 ? e.val/total : 0;
+    const a0 = offset*2*Math.PI, a1 = (offset+pct)*2*Math.PI;
+    offset += pct;
+    const x1=cx+r*Math.sin(a0), y1=cy-r*Math.cos(a0);
+    const x2=cx+r*Math.sin(a1), y2=cy-r*Math.cos(a1);
+    const large = pct>0.5?1:0;
+    const path = pct>=1
+      ? `M${cx},${cy} m0,-${r} a${r},${r} 0 1,1 0.001,0 Z`
+      : `M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z`;
+    return `<path d="${path}" fill="${e.color}" opacity="0.88"><title>${e.label}: ₹${fmt(e.val)} (${(pct*100).toFixed(1)}%)</title></path>`;
+  }).join('');
+  const legend = EXPENSES.map(e => {
+    const pct = total>0?(e.val/total*100).toFixed(0):0;
+    return `<div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">
+      <div style="width:9px;height:9px;border-radius:2px;background:${e.color};flex-shrink:0"></div>
+      <span style="font-size:10.5px">${e.icon} ${e.label}</span>
+      <span style="margin-left:auto;font-size:10.5px;font-weight:800;color:${e.color}">${pct}%</span>
+    </div>`;
+  }).join('');
+  document.getElementById('pie-chart').innerHTML =
+    `<div style="display:flex;gap:12px;align-items:center">
+       <svg width="140" height="140" viewBox="0 0 140 140">${slices}</svg>
+       <div style="flex:1">${legend}</div>
+     </div>`;
+}
+
+function refreshAll() {
+  const total = personalTotal();
+  // Re-render bars in table
+  const inputs = document.querySelectorAll('.exp-input');
+  inputs.forEach((inp, i) => {
+    const row = inp.closest('tr');
+    const pct = total>0?(EXPENSES[i].val/total*100):0;
+    row.querySelector('.bar-fill').style.width = pct.toFixed(1)+'%';
+    row.querySelector('.pct-lbl').textContent = pct.toFixed(0)+'%';
+  });
+  // Update totals
+  document.getElementById('exp-total').textContent = '₹'+fmt(total);
+  document.getElementById('pers-inr').textContent = '₹'+fmt(total);
+  document.getElementById('pers-usd').textContent = '$'+fmt(total/fxRate);
+  document.getElementById('pers-usd-yr').textContent = '$'+fmt(total*12/fxRate);
+  document.getElementById('sum-mo').textContent = '₹'+fmt(total);
+  document.getElementById('sum-q').textContent = '₹'+fmt(total*3);
+  document.getElementById('sum-yr').textContent = '₹'+fmt(total*12);
+  document.getElementById('sum-yr-usd').textContent = '$'+fmt(total*12/fxRate);
+  // Top items
+  const sorted = [...EXPENSES].sort((a,b)=>b.val-a.val);
+  const p = total>0;
+  document.getElementById('top1').textContent =
+    `${sorted[0].label} (₹${fmt(sorted[0].val)} · ${p?(sorted[0].val/total*100).toFixed(0):0}%)`;
+  document.getElementById('top2').textContent =
+    `${sorted[1].label} (₹${fmt(sorted[1].val)} · ${p?(sorted[1].val/total*100).toFixed(0):0}%)`;
+  // KPI header
+  document.getElementById('kpi-personal').textContent = '₹'+fmtL(total);
+  renderPie();
+  calcIncome();
+}
+
+// ─── BUSINESS PHASE ──────────────────────────────────────
+function showPhase(n, el) {
+  currentPhase = n;
+  document.querySelectorAll('.ph-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderPhaseCard();
+  calcIncome();
+}
+
+function renderPhaseCard() {
+  const p = PHASES[currentPhase];
+  const cost = p.items.reduce((s,i)=>s+i.v,0);
+  const net = p.revenue - cost;
+  const drainColor = net>=0?'var(--gd)':'var(--re)';
+  const rows = p.items.map(i=>`<tr style="border-bottom:1px solid var(--gr)">
+    <td style="padding:6px 6px;font-size:12px">${i.l}</td>
+    <td style="text-align:right;font-size:12px;font-weight:700;color:var(--re);padding:6px 6px">₹${fmt(i.v)}</td>
+  </tr>`).join('');
+  document.getElementById('phase-card').innerHTML = `
+    <div class="ct">${p.label}</div>
+    <div style="font-size:12px;color:var(--mu);margin-bottom:12px">${p.desc}</div>
+    <table style="width:100%;border-collapse:collapse">
+      <thead><tr>
+        <th style="text-align:left;padding:5px 6px;border-bottom:1.5px solid var(--bo);font-size:10.5px;color:var(--mu);font-weight:700;text-transform:uppercase">Cost Item</th>
+        <th style="text-align:right;padding:5px 6px;border-bottom:1.5px solid var(--bo);font-size:10.5px;color:var(--mu);font-weight:700;text-transform:uppercase">Monthly</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot>
+        <tr style="background:var(--gr)">
+          <td style="padding:7px 6px;font-weight:800;font-size:12.5px">Total Monthly Costs</td>
+          <td style="text-align:right;font-weight:800;font-size:12.5px;color:var(--re);padding:7px 6px">₹${fmt(cost)}</td>
+        </tr>
+        <tr style="background:var(--gp)">
+          <td style="padding:7px 6px;font-weight:800;font-size:12.5px;color:var(--gd)">Expected Revenue</td>
+          <td style="text-align:right;font-weight:800;font-size:12.5px;color:var(--gd);padding:7px 6px">+₹${fmt(p.revenue)}</td>
+        </tr>
+        <tr style="background:${net>=0?'var(--gp)':'var(--rl)'};border-top:2px solid ${net>=0?'var(--gm)':'var(--re)'}">
+          <td style="padding:9px 6px;font-weight:900;font-size:13px;color:${drainColor}">Net Monthly Drain on You</td>
+          <td style="text-align:right;font-weight:900;font-size:16px;color:${drainColor};padding:9px 6px">${net>=0?'+':''}₹${fmt(net)}</td>
+        </tr>
+      </tfoot>
+    </table>
+    ${net<0 ? `<div class="warn" style="margin-top:10px">This <strong>₹${fmt(Math.abs(net))}/month</strong> shortfall must come from your USA salary remittance. USA income is essential during this phase.</div>`
+            : `<div class="tip" style="margin-top:10px">Business is <strong>cash-flow positive</strong> — generates ₹${fmt(net)}/month net surplus, supplementing your personal expenses.</div>`}`;
+}
+
+function renderBizChart() {
+  const months = [3,6,9,12,15,18,21,24,30,36,48];
+  const maxVal = 550000;
+  const h = 70;
+  const bars = months.map(m => {
+    const rev = bRevenue(m);
+    const cost = bCost(m);
+    const net = rev - cost;
+    const revH = Math.min(rev/maxVal*h, h);
+    const costH = Math.min(cost/maxVal*h, h);
+    const nc = net>=0?'var(--gd)':'var(--re)';
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:1;min-width:32px">
+      <div style="font-size:8.5px;color:${nc};font-weight:700;text-align:center;min-height:14px">${net>=0?'+':''}${fmtK(net)}</div>
+      <div style="display:flex;align-items:flex-end;gap:1px;height:${h}px">
+        <div style="width:9px;background:var(--gm);height:${revH.toFixed(1)}px;border-radius:2px 2px 0 0;opacity:0.9" title="Revenue ₹${fmt(rev)}"></div>
+        <div style="width:9px;background:var(--re);height:${costH.toFixed(1)}px;border-radius:2px 2px 0 0;opacity:0.7" title="Cost ₹${fmt(cost)}"></div>
+      </div>
+      <div style="font-size:8.5px;color:var(--mu);text-align:center">M${m}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('biz-chart').innerHTML = `
+    <div style="font-size:10.5px;color:var(--mu);margin-bottom:6px;display:flex;gap:12px">
+      <span><span style="display:inline-block;width:9px;height:9px;background:var(--gm);border-radius:1px;margin-right:3px;opacity:0.9"></span>Revenue</span>
+      <span><span style="display:inline-block;width:9px;height:9px;background:var(--re);border-radius:1px;margin-right:3px;opacity:0.7"></span>Cost</span>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding-bottom:4px">${bars}</div>`;
+}
+
+// ─── INCOME CALCULATOR ───────────────────────────────────
+function calcIncome() {
+  const gross  = +document.getElementById('i-gross').value  || 0;
+  const taxR   = (+document.getElementById('i-tax').value   || 0)/100;
+  const food   = +document.getElementById('i-food').value   || 0;
+  const health = +document.getElementById('i-health').value || 0;
+  const other  = +document.getElementById('i-other').value  || 0;
+  const fx     = +document.getElementById('i-fx').value     || 84;
+  const phase  = +document.getElementById('i-phase').value  || 1;
+  fxRate = fx;
+
+  const netUSD    = gross * (1-taxR);
+  const usExp     = food + health + other;
+  const remitUSD  = Math.max(0, netUSD - usExp);
+  const remitINR  = remitUSD * fx;
+  const pers      = personalTotal();
+  const p         = PHASES[phase];
+  const bizCost   = p.items.reduce((s,i)=>s+i.v,0);
+  const bizNet    = p.revenue - bizCost;      // positive=surplus, negative=drain
+  const bizDrain  = Math.max(0, -bizNet);     // how much you must cover
+  const bizSurp   = Math.max(0,  bizNet);     // how much helps you
+  const indiaNeed = pers + bizDrain - Math.min(bizSurp, pers);
+  const balance   = remitINR - indiaNeed;
+
+  // Waterfall
+  const usd = n => '$'+fmt(n);
+  const inr = n => '₹'+fmt(n);
+  document.getElementById('r-gross').textContent  = usd(gross);
+  document.getElementById('r-tax').textContent    = '−$'+fmt(gross*taxR);
+  document.getElementById('r-net').textContent    = usd(netUSD);
+  document.getElementById('r-food').textContent   = '−$'+fmt(food);
+  document.getElementById('r-health').textContent = '−$'+fmt(health);
+  document.getElementById('r-other').textContent  = '−$'+fmt(other);
+  document.getElementById('r-remit').textContent  = usd(remitUSD);
+  document.getElementById('r-fx').textContent     = fx;
+  document.getElementById('r-inr').textContent    = inr(remitINR);
+  document.getElementById('r-pers').textContent   = '−'+inr(pers);
+  document.getElementById('r-biz-lbl').textContent= `Business ${bizDrain>0?'drain':'burden'} (Phase ${phase})`;
+  document.getElementById('r-biz').textContent    = bizDrain>0?'−'+inr(bizDrain):'₹0';
+  const surRow = document.getElementById('r-biz-sur-row');
+  if (bizSurp>0) {
+    surRow.style.display='flex';
+    document.getElementById('r-biz-sur').textContent='+'+inr(bizSurp);
+  } else {
+    surRow.style.display='none';
+  }
+  document.getElementById('r-need').textContent   = inr(indiaNeed);
+
+  // Balance box
+  const bb = document.getElementById('bal-box');
+  document.getElementById('bal-v').textContent = (balance>=0?'+':'−')+'₹'+fmt(Math.abs(balance));
+  bb.className = 'bal-box '+(balance>80000?'green':balance>-50000?'yellow':'red');
+  const balL = document.getElementById('bal-l');
+  if (balance>150000) {
+    balL.textContent = `Healthy surplus! Save ₹${fmtL(balance)}/month → ₹25L equity in ${Math.ceil(2500000/balance)} months.`;
+  } else if (balance>30000) {
+    balL.textContent = `Small surplus. Covers needs with a little breathing room.`;
+  } else if (balance>=0) {
+    balL.textContent = `Just covering needs — very tight. Any expense spike creates a gap.`;
+  } else if (balance>-100000) {
+    balL.textContent = `Small deficit of ₹${fmtL(Math.abs(balance))}/month. Manageable from existing savings.`;
+  } else {
+    balL.textContent = `Significant shortfall. Salary increase or cost reduction essential.`;
+  }
+
+  // Coverage note
+  const needSalary = Math.ceil((indiaNeed/fx + usExp)/(1-taxR));
+  document.getElementById('coverage-note').innerHTML =
+    `To comfortably cover Phase ${phase}, you need <strong>$${fmt(needSalary)}/month gross</strong> (~$${fmt(needSalary*12)}/year).`;
+
+  // Salary targets
+  const targets = [8000, 10000, 12000, 15000, 18000];
+  document.getElementById('sal-targets').innerHTML = targets.map(sal => {
+    const n = sal*(1-taxR);
+    const avail = (n-usExp)*fx;
+    const sur = avail - indiaNeed;
+    const icon = sur>100000?'✅':sur>0?'⚠️':'❌';
+    const col  = sur>0?'var(--gd)':'var(--re)';
+    return `<div class="tgt-row">
+      <span style="font-weight:800">${icon} $${fmt(sal*12)}/yr</span>
+      <span style="color:var(--mu)">→ Remits ₹${fmtL((n-usExp)*fx)}/mo</span>
+      <span style="font-weight:800;color:${col}">${sur>=0?'Surplus':'Deficit'} ₹${fmtL(Math.abs(sur))}</span>
+    </div>`;
+  }).join('');
+
+  const p1need = Math.ceil(((PHASES[1].items.reduce((s,i)=>s+i.v,0)-PHASES[1].revenue+pers)/fx+usExp)/(1-taxR));
+  const p3need = Math.ceil(((pers-bizSurp)/fx+usExp)/(1-taxR));
+  document.getElementById('sal-tip').innerHTML =
+    `<strong>Phase 1 (hardest):</strong> ~$${fmt(p1need)}/month gross needed.<br>
+     <strong>Phase 3 (comfortable):</strong> ~$${fmt(p3need)}/month · business covers most costs.`;
+
+  // KPI updates
+  document.getElementById('kpi-biz').textContent = bizDrain>0 ? '₹'+fmtL(bizDrain) : '₹0 (profit!)';
+  document.getElementById('kpi-total').textContent = '₹'+fmtL(indiaNeed);
+  document.getElementById('kpi-usd').textContent = '$'+fmt(indiaNeed/fx);
+  // Sync fx slider
+  document.getElementById('fx-slider').value = fx;
+  document.getElementById('fx-lbl').textContent = fx;
+  document.getElementById('i-fx').value = fx;
+}
+
+// ─── TIMELINE ────────────────────────────────────────────
+function renderTimeline() {
+  const gross  = +document.getElementById('i-gross')?.value  || 10000;
+  const taxR   = (+document.getElementById('i-tax')?.value   || 30)/100;
+  const food   = +document.getElementById('i-food')?.value   || 1500;
+  const health = +document.getElementById('i-health')?.value || 400;
+  const other  = +document.getElementById('i-other')?.value  || 500;
+  const fx     = +document.getElementById('i-fx')?.value     || 84;
+  const usExp  = food+health+other;
+  const remit  = Math.max(0,(gross*(1-taxR)-usExp)*fx);
+  const pers   = personalTotal();
+
+  const rows = [];
+  [1,2,3,4].forEach(yr => {
+    const m = yr===1?4:yr===2?12:yr===3?24:36;
+    const rev  = bRevenue(m);
+    const cost = bCost(m);
+    const bn   = rev-cost;
+    const drain= Math.max(0,-bn);
+    const surp = Math.max(0, bn);
+    const need = pers + drain - Math.min(surp,pers);
+    const bal  = remit - need;
+    const bCls = bal>=0?'pos':'neg';
+    const bnCls= bn>=0?'pos':'neg';
+    const status= yr===1?'Building':yr===2?(bn>0?'Break-even':'Growing'):'Profitable';
+    const pCls = yr>=3?'g':yr===2?'y':'r';
+    rows.push(`<tr>
+      <td><strong>Year ${yr}</strong> (Month ~${m})</td>
+      <td>${(rev/100000).toFixed(1)}L</td>
+      <td>${(cost/100000).toFixed(1)}L</td>
+      <td class="${bnCls}">${bn>=0?'+':''}${(bn/100000).toFixed(1)}L</td>
+      <td class="neg">${(pers/100000).toFixed(1)}L</td>
+      <td class="pos">${(remit/100000).toFixed(1)}L</td>
+      <td class="${bCls}">${bal>=0?'+':''}${(bal/100000).toFixed(1)}L</td>
+      <td><span class="pill ${pCls}">${status}</span></td>
+    </tr>`);
+  });
+
+  document.getElementById('yr-table').innerHTML = `
+    <thead><tr>
+      <th style="text-align:left">Year</th>
+      <th>Biz Revenue</th><th>Biz Costs</th><th>Biz Net</th>
+      <th>Personal Need</th><th>Remit from USA</th>
+      <th>Monthly Balance</th><th>Status</th>
+    </tr></thead>
+    <tbody>${rows.join('')}</tbody>`;
+
+  document.getElementById('milestones').innerHTML = `
+    <div class="ms-card r">
+      <div class="ms-icon">🏗️</div>
+      <div class="ms-title" style="color:var(--re)">Month 1–6: Build Phase</div>
+      <div class="ms-body">Heaviest financial phase. USA salary fully committed. Set up city hub, oil mills, sourcing. Equity investment needed: ₹20–30L.</div>
+    </div>
+    <div class="ms-card y">
+      <div class="ms-icon">🌱</div>
+      <div class="ms-title" style="color:var(--am)">Month 7–12: First Revenue</div>
+      <div class="ms-body">Cold-pressed oil sales + subscriptions begin. Business starts paying part of its own costs. Still need full USA salary.</div>
+    </div>
+    <div class="ms-card b">
+      <div class="ms-icon">⚖️</div>
+      <div class="ms-title" style="color:var(--bu)">Month 15–18: Break-Even</div>
+      <div class="ms-body">Business revenue covers its costs. USA salary freed up — only needed for personal expenses + any EMI shortfall.</div>
+    </div>
+    <div class="ms-card g">
+      <div class="ms-icon">🚀</div>
+      <div class="ms-title" style="color:var(--gd)">Year 3+: Financial Freedom</div>
+      <div class="ms-body">Business generates ₹3–4L/month net. Covers all India personal expenses. Your USA salary becomes optional savings.</div>
+    </div>`;
+
+  const p1sal = Math.ceil(((PHASES[1].items.reduce((s,i)=>s+i.v,0)-PHASES[1].revenue+pers)/fx+usExp)/(1-taxR));
+  const p3sal = Math.ceil(((pers - Math.max(0,PHASES[3].revenue-PHASES[3].items.reduce((s,i)=>s+i.v,0)))/fx+usExp)/(1-taxR));
+  document.getElementById('insights').innerHTML = `
+    <div class="cr"><span class="lbl">Personal expenses (monthly, India)</span><span class="val">₹${fmt(pers)} / $${fmt(pers/fx)}</span></div>
+    <div class="cr"><span class="lbl">Salary to survive Phase 1 comfortably</span><span class="val" style="color:var(--re)">~$${fmt(p1sal)}/month gross</span></div>
+    <div class="cr"><span class="lbl">Salary once business is profitable (Phase 3)</span><span class="val" style="color:var(--gd)">~$${fmt(p3sal)}/month gross</span></div>
+    <div class="cr"><span class="lbl">Month business becomes self-sustaining</span><span class="val" style="color:var(--bu)">Month 15–18</span></div>
+    <div class="cr"><span class="lbl">Year business covers all your India expenses</span><span class="val" style="color:var(--gd)">Year 3 onwards</span></div>
+    <div class="tip" style="margin-top:8px"><strong>Strategy:</strong> Save ₹20–30L before launch (equity). Maintain $${fmt(p1sal)}+/month salary in USA for first 18 months. By Year 3, the business funds your India life and your USA salary becomes your wealth-building engine.</div>`;
+}
+
+// ─── INIT ────────────────────────────────────────────────
+renderExpenses();
+renderPie();
+renderPhaseCard();
+renderBizChart();
+calcIncome();
+</script>
+</body>
+</html>
