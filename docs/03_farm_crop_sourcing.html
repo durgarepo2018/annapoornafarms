@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapoornafarams — Farm, Crops & Sourcing Model</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f4ef; color: #2d2a26; font-size: 14px; }
+:root {
+  --gd:#2d5a27;--gm:#4a8c42;--gp:#e8f5e4;
+  --am:#c47c1a;--al:#fdf3e0;
+  --br:#6b4226;--bl:#f5ede6;
+  --te:#1a7a6e;--tl:#e0f5f2;
+  --bu:#1a5fa8;--bul:#e3eef8;
+  --gr:#f0ece6;--bo:#ddd5c8;--mu:#7a7060;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 16px; }
+.hdr { background: var(--gd); color: white; border-radius: 12px; padding: 18px 24px; margin-bottom: 14px; }
+.hdr h1 { font-size: 18px; font-weight: 800; }
+.hdr .sub { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+.tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab { padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; background: white; border: 1.5px solid var(--bo); color: var(--mu); white-space: nowrap; }
+.tab:hover { border-color: var(--gm); color: var(--gd); }
+.tab.active { background: var(--gd); color: white; border-color: var(--gd); }
+.pane { display: none; } .pane.active { display: block; }
+.card { background: white; border-radius: 10px; border: 1.5px solid var(--bo); padding: 16px 18px; margin-bottom: 12px; }
+.ct { font-size: 13px; font-weight: 700; color: var(--gd); margin-bottom: 10px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media(max-width:620px){.g2,.g3{grid-template-columns:1fr}}
+.note { background: var(--al); border-left: 3px solid var(--am); border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 11.5px; color: #5a4010; margin-top: 8px; }
+.note strong { color: var(--am); }
+.hl { background: var(--gp); border: 1.5px solid var(--gm); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: #2d3a2a; line-height: 1.65; }
+.hl strong { color: var(--gd); }
+.tag { font-size: 10.5px; padding: 2px 7px; border-radius: 20px; font-weight: 600; display: inline-block; margin: 2px 2px 2px 0; }
+.tg { background: var(--gp); color: var(--gd); }
+.ta { background: var(--al); color: var(--am); }
+.tb { background: var(--bl); color: var(--br); }
+.tt { background: var(--tl); color: var(--te); }
+.mtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mtable th { background: var(--gd); color: white; padding: 7px 9px; text-align: left; font-size: 11px; }
+.mtable td { padding: 6px 9px; border-bottom: 1px solid var(--bo); vertical-align: top; }
+.mtable tr:last-child td { border-bottom: none; }
+.mtable tr:nth-child(even) td { background: var(--gr); }
+.mtable .tot td { background: var(--gp); font-weight: 700; color: var(--gd); }
+.r { text-align: right; }
+/* Farm zones */
+.farm-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto; gap: 8px; margin-bottom: 14px; }
+.zone { border-radius: 9px; padding: 12px 14px; font-size: 12px; }
+.z-veg { background: var(--gp); border: 2px solid var(--gm); grid-column: span 2; }
+.z-fruit { background: var(--al); border: 2px solid var(--am); }
+.z-cow { background: var(--bl); border: 2px solid var(--br); }
+.z-fodder { background: var(--bul); border: 2px solid var(--bu); }
+.z-infra { background: var(--gr); border: 2px solid var(--bo); }
+.zt { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+.z-veg .zt { color: var(--gd); } .z-fruit .zt { color: var(--am); }
+.z-cow .zt { color: var(--br); } .z-fodder .zt { color: var(--bu); }
+.zd { color: var(--mu); font-size: 11.5px; margin-bottom: 5px; }
+.za { font-size: 12px; font-weight: 700; margin-top:6px; }
+/* Crop calendar */
+.cal-wrap { overflow-x: auto; }
+.cal { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 11.5px; }
+.cal th { background: var(--gd); color: white; padding: 6px 8px; text-align: center; font-size: 11px; }
+.cal td { padding: 5px 7px; border: 1px solid var(--bo); }
+.cal .crop-name { font-weight: 600; background: var(--gr); }
+.on { background: var(--gm); color: white; text-align: center; font-weight: 600; border-radius: 3px; }
+.off { background: transparent; }
+.peak { background: var(--gd); color: white; text-align: center; font-weight: 700; border-radius: 3px; }
+/* Sourcing */
+.src-row { display: flex; gap: 12px; align-items: stretch; margin-bottom: 10px; flex-wrap: wrap; }
+.src-box { flex: 1; min-width: 200px; border-radius: 9px; padding: 14px 16px; }
+.src-own { background: var(--gp); border: 2px solid var(--gm); }
+.src-buy { background: var(--al); border: 2px solid var(--am); }
+.src-title { font-weight: 800; font-size: 13px; margin-bottom: 8px; }
+.src-own .src-title { color: var(--gd); } .src-buy .src-title { color: var(--am); }
+.src-item { font-size: 12px; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.07); }
+.src-item:last-child { border: none; }
+/* Box visual */
+.box-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media(max-width:500px){.box-grid{grid-template-columns:repeat(2,1fr)}}
+.box-item { background: var(--gr); border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 11px; }
+.box-icon { font-size: 22px; margin-bottom: 4px; }
+.box-name { font-weight: 700; color: #2d2a26; }
+.box-src { font-size: 10px; color: var(--mu); margin-top: 2px; }
+.box-own { border-left: 3px solid var(--gm); }
+.box-buy { border-left: 3px solid var(--am); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr">
+  <h1>🌿 Annapoornafarams — Farm, Crops & Sourcing Model</h1>
+  <div class="sub">Own farm grows vegetables & fruits · Millets & oilseeds sourced from partner farmers · Mushroom & banana deferred to Phase 2</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('overview')">What Changed</div>
+  <div class="tab" onclick="show('farm')">Farm Layout</div>
+  <div class="tab" onclick="show('crops')">Crop Calendar</div>
+  <div class="tab" onclick="show('sourcing')">Sourcing Model</div>
+  <div class="tab" onclick="show('box')">Subscription Box</div>
+</div>
+
+<!-- WHAT CHANGED -->
+<div id="pane-overview" class="pane active">
+  <div class="hl"><strong>The refined model is stronger.</strong> Instead of growing everything, your farm does one thing extremely well — <strong>fresh seasonal vegetables and local fruits</strong>. That's the anchor of your subscription box. Millet flours and cold pressed oils come from sourcing + processing. Cleaner, more manageable, and the story to customers is more honest and powerful.</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">✅ What Your Farm Grows (Own 12 Acres)</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--bo);font-size:12px"><span class="tag tg">Vegetables</span> Tomato, brinjal, okra, bitter gourd, ridge gourd, beans, drumstick, leafy greens, coriander, curry leaves</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--bo);font-size:12px"><span class="tag ta">Local Fruits</span> Papaya, guava, sapota (chikoo), lemon/lime, pomegranate — all thrive in AP coastal climate, low maintenance</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--bo);font-size:12px"><span class="tag tb">Cow Unit</span> 15 desi cows — A2 milk, desi ghee, organic manure (zero external fertilizer cost), biogas energy</div>
+      <div style="padding:7px 0;font-size:12px"><span class="tag tt">Fodder</span> 1.5 acres napier grass — self-sustaining cow feed, no purchase needed</div>
+    </div>
+    <div class="card">
+      <div class="ct">📦 What You Source from Partner Farmers</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--bo);font-size:12px"><span class="tag ta">Millets</span> Ragi, jowar, bajra — buy from Vizag district FPOs or organic farmer groups. You process & brand it in city hub.</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--bo);font-size:12px"><span class="tag ta">Oilseeds</span> Groundnut, sesame, copra — buy raw, cold press in your city hub. Profit margin is in processing, not growing.</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--bo);font-size:12px"><span class="tag tg">Seasonal Supplement</span> If your farm runs short on a vegetable, source from trusted local farmers — subscription box never misses.</div>
+      <div style="padding:7px 0;font-size:12px"><span class="tag tt">Phase 2 (later)</span> Add mushroom cultivation and banana sundried products once core operations are stable.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">🔄 What This Simplifies vs. Original Plan</div>
+    <table class="mtable">
+      <thead><tr><th>Item</th><th>Original</th><th>Revised</th><th>Benefit</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Farm complexity</strong></td><td>Veg + banana + mushroom + millets</td><td>Vegetables + fruits + cows only</td><td>Farm manager needs only general horticulture skill — easier to hire in AP</td></tr>
+        <tr><td><strong>Capital saved</strong></td><td>Mushroom room ₹12–15L + solar dryers ₹8L</td><td>Deferred to Phase 2</td><td><strong>₹20–25L saved in Phase 1</strong></td></tr>
+        <tr><td><strong>Millet supply</strong></td><td>Grow on own land</td><td>Buy from partner farmers</td><td>No crop failure risk; consistent supply all year</td></tr>
+        <tr><td><strong>Subscription box hero</strong></td><td>Multiple sources</td><td>Farm-fresh veg as the anchor</td><td>"Grown on our 12-acre farm, 70km from Vizag" — powerful brand story</td></tr>
+        <tr><td><strong>Farm manager salary</strong></td><td>₹35K+ (mushroom specialist)</td><td>₹25–30K (general vegetable farmer)</td><td>Saves ₹5–10K/month = ₹60–120K/year</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FARM LAYOUT -->
+<div id="pane-farm" class="pane">
+  <div class="hl">12 acres split by function. Vegetables are the highest-value use — 400 subscriber families need 200–400kg of vegetables/day. Your 12 acres with 3-plot rotation can supply this comfortably.</div>
+  <div class="farm-grid">
+    <div class="zone z-veg">
+      <div class="zt">🥦 Zone A — Vegetable Fields</div>
+      <div class="zd">Core revenue zone. 3 plots of 2 acres each in rotation — one harvesting, one growing, one resting. Ensures continuous supply to Vizag hub.</div>
+      <div><span class="tag tg">Tomato</span><span class="tag tg">Brinjal</span><span class="tag tg">Okra</span><span class="tag tg">Bitter Gourd</span><span class="tag tg">Ridge Gourd</span><span class="tag tg">Beans</span><span class="tag tg">Spinach</span><span class="tag tg">Methi</span><span class="tag tg">Coriander</span><span class="tag tg">Drumstick</span><span class="tag tg">Curry Leaves</span></div>
+      <div class="za" style="color:var(--gd)">6 acres · 3-plot rotation</div>
+    </div>
+    <div class="zone z-fruit">
+      <div class="zt">🍈 Zone B — Fruit Orchard</div>
+      <div class="zd">Year-round produce. Low maintenance once established. Perennial crops — plant once, harvest for 10–20 years.</div>
+      <div><span class="tag ta">Papaya</span><span class="tag ta">Guava</span><span class="tag ta">Sapota</span><span class="tag ta">Lemon</span><span class="tag ta">Pomegranate</span></div>
+      <div class="za" style="color:var(--am)">2.5 acres</div>
+    </div>
+    <div class="zone z-cow">
+      <div class="zt">🐄 Zone C — Cow Unit</div>
+      <div class="zd">15 desi cows. Manure → fields (zero fertilizer cost). Milk → ghee. Dung → biogas.</div>
+      <div><span class="tag tb">Cow Shed</span><span class="tag tb">Biogas Plant</span><span class="tag tb">Vermicompost Pits</span></div>
+      <div class="za" style="color:var(--br)">1.5 acres</div>
+    </div>
+    <div class="zone z-fodder">
+      <div class="zt">🌿 Zone D — Fodder</div>
+      <div class="zd">Napier grass + legume mix. Cuts external feed cost to near zero. Farm manager harvests and feeds cows daily.</div>
+      <div class="za" style="color:var(--bu)">1.5 acres</div>
+    </div>
+    <div class="zone z-infra">
+      <div class="zt">🏗️ Zone E — Infrastructure</div>
+      <div class="zd">Staff quarters (farm manager live-in), tool shed, 2-lakh-litre water storage tank, shade net nursery for own seedlings, vehicle track.</div>
+      <div class="za" style="color:#555">0.5 acres</div>
+    </div>
+  </div>
+  <div class="g3">
+    <div style="background:var(--gp);padding:10px;border-radius:7px;font-size:12px"><strong style="color:var(--gd);display:block;margin-bottom:4px">Auto Drip (phone-controlled)</strong>No manual watering. Timer-based. Farm manager checks pressure once a day.</div>
+    <div style="background:var(--al);padding:10px;border-radius:7px;font-size:12px"><strong style="color:var(--am);display:block;margin-bottom:4px">Cow Manure = Free Fertilizer</strong>Zero external fertilizer. Cow dung → vermicompost → fields. Soil improves every season.</div>
+    <div style="background:var(--bl);padding:10px;border-radius:7px;font-size:12px"><strong style="color:var(--br);display:block;margin-bottom:4px">3-Plot Rotation = No Gaps</strong>Always one plot harvesting. Continuous weekly supply to Vizag city hub.</div>
+  </div>
+</div>
+
+<!-- CROP CALENDAR -->
+<div id="pane-crops" class="pane">
+  <div class="note" style="margin-bottom:12px"><strong>Vizag climate:</strong> Tropical coastal. Hot summers (Mar–May), heavy monsoon (Jun–Sep), mild winters (Nov–Feb). Most vegetables peak Oct–Feb. Fruits like papaya and guava are year-round. Subscription boxes always have 8–10 items available every single month.</div>
+  <div class="card">
+    <div class="ct">📅 Crop Availability Calendar — Vizag, AP</div>
+    <div class="cal-wrap">
+      <table class="cal">
+        <thead><tr><th style="text-align:left;min-width:130px">Crop</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th></tr></thead>
+        <tbody>
+          <tr><td class="crop-name">🍅 Tomato</td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td></tr>
+          <tr><td class="crop-name">🍆 Brinjal</td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td><td class="off"></td></tr>
+          <tr><td class="crop-name">🌿 Okra (Ladies Finger)</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td></tr>
+          <tr><td class="crop-name">🥒 Ridge / Bottle Gourd</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td></tr>
+          <tr><td class="crop-name">😖 Bitter Gourd</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td></tr>
+          <tr><td class="crop-name">🫘 Beans (Cluster / French)</td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td></tr>
+          <tr><td class="crop-name">🌱 Spinach / Palak</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td></tr>
+          <tr><td class="crop-name">🌿 Fenugreek (Methi)</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td></tr>
+          <tr><td class="crop-name">🍃 Coriander</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="off"></td></tr>
+          <tr><td class="crop-name">🌳 Drumstick (Moringa)</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td></tr>
+          <tr><td class="crop-name">🍈 Papaya</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td></tr>
+          <tr><td class="crop-name">🍐 Guava</td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td></tr>
+          <tr><td class="crop-name">🍋 Lemon / Lime</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td></tr>
+          <tr><td class="crop-name">🍊 Sapota (Chikoo)</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td><td class="off"></td><td class="off"></td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="on">✓</td><td class="on">✓</td></tr>
+          <tr><td class="crop-name">🍎 Pomegranate</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="peak">★</td><td class="peak">★</td><td class="on">✓</td><td class="off"></td><td class="on">✓</td><td class="peak">★</td><td class="on">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:10px;font-size:11px;flex-wrap:wrap">
+      <span><span style="display:inline-block;width:16px;height:12px;background:var(--gd);border-radius:2px;margin-right:4px;vertical-align:middle"></span><strong>★ Peak season</strong></span>
+      <span><span style="display:inline-block;width:16px;height:12px;background:var(--gm);border-radius:2px;margin-right:4px;vertical-align:middle"></span><strong>✓ Available</strong></span>
+      <span><span style="display:inline-block;width:16px;height:12px;background:var(--gr);border:1px solid var(--bo);border-radius:2px;margin-right:4px;vertical-align:middle"></span>Off season — gap fill from partner farmers</span>
+    </div>
+    <div class="note"><strong>Key insight:</strong> You have 8–10 different vegetables and fruits available every single month. Seasonal variety is a feature for health-conscious families — they love getting different items each month.</div>
+  </div>
+</div>
+
+<!-- SOURCING -->
+<div id="pane-sourcing" class="pane">
+  <div class="hl"><strong>You are both a farmer AND a food brand.</strong> Farm grows fresh produce. Local partner farmers supply dry goods (millets, oilseeds). You process, brand, and deliver everything. Margins are in value addition, not in growing raw material.</div>
+  <div class="src-row">
+    <div class="src-box src-own">
+      <div class="src-title">🌾 From Your Farm (Own)</div>
+      <div class="src-item" style="padding:6px 0">🥦 Fresh vegetables — 8–10 varieties, seasonal rotation, harvested 1–2 days before delivery</div>
+      <div class="src-item" style="padding:6px 0">🍈 Local fruits — papaya, guava, lemon, sapota, pomegranate (year-round)</div>
+      <div class="src-item" style="padding:6px 0">🐄 A2 Milk → Desi Ghee (from 15 desi cows)</div>
+      <div class="src-item" style="padding:6px 0">🌿 Herbs — coriander, curry leaves, drumstick (year-round)</div>
+      <div class="src-item" style="padding:6px 0">♻️ Vermicompost — sell surplus to local farmers</div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--gd);font-weight:600">"Grown on our 12-acre farm, harvested fresh, delivered to your door" — your brand story</div>
+    </div>
+    <div style="display:flex;align-items:center;padding:0 12px;font-size:22px;color:var(--mu)">+</div>
+    <div class="src-box src-buy">
+      <div class="src-title">🤝 From Partner Farmers (Sourced)</div>
+      <div class="src-item" style="padding:6px 0">🌾 Ragi, Jowar, Bajra — buy cleaned from Vizag district FPOs, process &amp; brand in city hub</div>
+      <div class="src-item" style="padding:6px 0">🥜 Groundnut, Sesame — buy raw, cold press in city hub (your 4 machines). Cold pressing adds 3–5× value.</div>
+      <div class="src-item" style="padding:6px 0">🥥 Copra (for coconut oil) — buy from coastal AP / Kerala suppliers</div>
+      <div class="src-item" style="padding:6px 0">🌻 Sunflower — buy from Kurnool belt farmers</div>
+      <div class="src-item" style="padding:6px 0">🥗 Seasonal supplement — if farm has shortfall, fill from trusted local farmers. Box never misses.</div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--am);font-weight:600">Profit = processing margin. You buy raw, add value, sell branded.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">🤝 Building Your Partner Farmer Network</div>
+    <table class="mtable">
+      <thead><tr><th>Step</th><th>Action</th><th>Timeline</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>Contact Farmer Producer Organizations (FPOs) in Vizag/Vizianagaram district for aggregated millet and oilseed supply at fair, consistent prices</td><td>Month 1</td></tr>
+        <tr><td><strong>2</strong></td><td>Visit APECOS (AP state cooperative) and NABARD-registered farmer groups for certified organic grain sourcing</td><td>Month 1–2</td></tr>
+        <tr><td><strong>3</strong></td><td>Set price contracts with 3–5 farmers for oilseeds — guaranteed offtake for them, guaranteed price + supply for you</td><td>Month 2</td></tr>
+        <tr><td><strong>4</strong></td><td>Brand your partnerships on packaging — "Sourced from 5 organic farmer families in Vizag district." Middle-class customers love this transparency.</td><td>Month 4+</td></tr>
+        <tr><td><strong>5</strong></td><td>Keep 6-week buffer stock of all dry goods (millets, oilseeds). Never let sourcing disruption break your subscription commitments.</td><td>Ongoing</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SUBSCRIPTION BOX -->
+<div id="pane-box" class="pane">
+  <div class="hl">The subscription box is your recurring revenue engine. Every month, families get farm-fresh produce from your land + branded processed products from your city hub. <strong>Seasonal variety keeps it interesting. The habit keeps them subscribed.</strong></div>
+  <div class="card">
+    <div class="ct">📦 What's Inside — Family Box (₹1,299/month) · Family of 4</div>
+    <div class="box-grid">
+      <div class="box-item box-own"><div class="box-icon">🥦</div><div class="box-name">Seasonal Veg Mix</div><div class="box-src">Own farm · 2–2.5 kg</div></div>
+      <div class="box-item box-own"><div class="box-icon">🍅</div><div class="box-name">Tomatoes</div><div class="box-src">Own farm · 500g</div></div>
+      <div class="box-item box-own"><div class="box-icon">🌿</div><div class="box-name">Herbs Bundle</div><div class="box-src">Own farm · coriander + curry leaves</div></div>
+      <div class="box-item box-own"><div class="box-icon">🍈</div><div class="box-name">Seasonal Fruit</div><div class="box-src">Own farm · 500g–1kg</div></div>
+      <div class="box-item box-own"><div class="box-icon">🍋</div><div class="box-name">Lemons</div><div class="box-src">Own farm · 250g</div></div>
+      <div class="box-item box-buy"><div class="box-icon">🥜</div><div class="box-name">Cold Pressed Oil</div><div class="box-src">City hub · 500ml groundnut</div></div>
+      <div class="box-item box-buy"><div class="box-icon">🌾</div><div class="box-name">Millet Flour</div><div class="box-src">City hub · 500g ragi or jowar</div></div>
+      <div class="box-item box-own"><div class="box-icon">🍯</div><div class="box-name">Desi Ghee</div><div class="box-src">Own cows · 100g</div></div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:10px;font-size:11px">
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--gm);border-radius:2px;margin-right:3px;vertical-align:middle"></span>Own farm produce</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--am);border-radius:2px;margin-right:3px;vertical-align:middle"></span>City hub processed</span>
+    </div>
+    <div class="note" style="margin-top:10px"><strong>Perceived value:</strong> A family spending ₹1,299/month gets ₹1,800+ worth of organic market-rate goods, delivered to their door. The saving + convenience + farm story = very high retention.</div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">📦 Three Price Tiers</div>
+      <div style="padding:10px;background:var(--gp);border-radius:7px;margin-bottom:8px;font-size:12px"><strong style="color:var(--gd)">Starter Box — ₹799/month</strong><br>Veg mix (1.5kg) + 1 fruit + 500ml oil + 500g millet flour<br><span style="font-size:11px;color:var(--mu)">Couple / small family</span></div>
+      <div style="padding:10px;background:var(--al);border-radius:7px;margin-bottom:8px;font-size:12px"><strong style="color:var(--am)">Family Box — ₹1,299/month ⭐</strong><br>Full veg + fruit + oil + flour + ghee + herbs<br><span style="font-size:11px;color:var(--mu)">Core product — family of 4</span></div>
+      <div style="padding:10px;background:var(--bl);border-radius:7px;font-size:12px"><strong style="color:var(--br)">Premium Box — ₹1,899/month</strong><br>Everything above + 1L oil + specialty millet + A2 milk 1L<br><span style="font-size:11px;color:var(--mu)">Health-focused family</span></div>
+    </div>
+    <div class="card">
+      <div class="ct">🏙️ Subscriber Acquisition — Vizag Apartments</div>
+      <div style="font-size:12px;line-height:2.1">
+        <strong>Step 1:</strong> Get 1 RWA president to give you 15 min at residents meeting<br>
+        <strong>Step 2:</strong> Bring 20 free sample boxes — let families try for 1 week<br>
+        <strong>Step 3:</strong> 40–60% convert to paid subscription (₹799 is easy yes)<br>
+        <strong>Step 4:</strong> Create WhatsApp group per apartment — share farm photos, harvest updates<br>
+        <strong>Step 5:</strong> "Refer a neighbour, get 1 month free" — growth within the building<br>
+        <strong>Target:</strong> 3 RWA pilots → 150 subscribers → word of mouth to 10 complexes → 600 subscribers
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function show(n) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pane-' + n).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

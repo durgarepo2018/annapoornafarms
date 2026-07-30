@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapoornafarams — Government Subsidies Guide</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f4ef; color: #2d2a26; font-size: 14px; }
+:root {
+  --gd:#2d5a27;--gm:#4a8c42;--gp:#e8f5e4;
+  --am:#c47c1a;--al:#fdf3e0;
+  --br:#6b4226;--bl:#f5ede6;
+  --te:#1a7a6e;--tl:#e0f5f2;
+  --bu:#1a5fa8;--bul:#e3eef8;
+  --pu:#6b3fa0;--pul:#f0ebfa;
+  --re:#b53a2f;--rl:#fdecea;
+  --gr:#f0ece6;--bo:#ddd5c8;--mu:#7a7060;
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.hdr { background: linear-gradient(135deg,#1a3d5c,#2d5a27); color: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; }
+.hdr h1 { font-size: 19px; font-weight: 800; }
+.hdr .sub { font-size: 12px; opacity: 0.8; margin-top: 3px; }
+.hdr .big { font-size: 28px; font-weight: 900; margin-top: 12px; }
+.hdr .big span { font-size: 14px; opacity: 0.8; font-weight: 400; }
+.tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab { padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; background: white; border: 1.5px solid var(--bo); color: var(--mu); white-space: nowrap; }
+.tab:hover { border-color: var(--gm); color: var(--gd); }
+.tab.active { background: var(--gd); color: white; border-color: var(--gd); }
+.pane { display: none; } .pane.active { display: block; }
+.card { background: white; border-radius: 10px; border: 1.5px solid var(--bo); padding: 16px 18px; margin-bottom: 12px; }
+.ct { font-size: 13px; font-weight: 700; color: var(--gd); margin-bottom: 12px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.note { background: var(--al); border-left: 3px solid var(--am); border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 11.5px; color: #5a4010; margin-top: 8px; }
+.note strong { color: var(--am); }
+.tip { background: var(--gp); border-left: 3px solid var(--gm); border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 11.5px; color: #1e3a1c; margin-top: 8px; }
+.tip strong { color: var(--gd); }
+.sc { border-radius: 9px; border: 1.5px solid var(--bo); padding: 14px 16px; margin-bottom: 10px; }
+.sc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.sc-name { font-size: 14px; font-weight: 800; }
+.sc-sub-badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.sc-ministry { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+.sc-detail { font-size: 12px; line-height: 1.65; color: #3a3630; }
+.sc-action { margin-top: 8px; font-size: 11.5px; font-weight: 700; }
+.sc-amount { font-size: 13px; font-weight: 800; margin-top: 5px; }
+.tag { font-size: 10.5px; padding: 2px 7px; border-radius: 20px; font-weight: 600; display: inline-block; margin: 2px 2px 2px 0; }
+.tg{background:var(--gp);color:var(--gd)} .ta{background:var(--al);color:var(--am)}
+.tb{background:var(--bl);color:var(--br)} .tt{background:var(--tl);color:var(--te)}
+.tu{background:var(--bul);color:var(--bu)} .tp{background:var(--pul);color:var(--pu)}
+.p1{background:var(--re);color:white} .p2{background:var(--am);color:white} .p3{background:var(--gm);color:white}
+.mtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mtable th { background: var(--gd); color: white; padding: 7px 9px; text-align: left; font-size: 11px; }
+.mtable td { padding: 7px 9px; border-bottom: 1px solid var(--bo); vertical-align: top; }
+.mtable tr:last-child td { border-bottom: none; }
+.mtable tr:nth-child(even) td { background: var(--gr); }
+.mtable .tot td { background: var(--gp); font-weight: 700; color: var(--gd); }
+.r { text-align: right; }
+.tl-item { display: flex; gap: 14px; padding-bottom: 18px; position: relative; }
+.tl-item:not(:last-child)::after { content:''; position:absolute; left:18px; top:38px; bottom:0; width:2px; background:var(--bo); }
+.tl-dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: white; flex-shrink: 0; }
+.tl-body { flex: 1; }
+.tl-month { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--mu); }
+.tl-title { font-size: 13px; font-weight: 800; margin: 2px 0; }
+.tl-desc { font-size: 12px; color: #3a3630; line-height: 1.55; }
+.tl-schemes { margin-top: 5px; }
+.contact { background: var(--gr); border-radius: 8px; padding: 11px 13px; margin-bottom: 8px; }
+.contact-name { font-size: 13px; font-weight: 700; color: #2d2a26; margin-bottom: 2px; }
+.contact-role { font-size: 11.5px; color: var(--mu); margin-bottom: 4px; }
+.contact-for { font-size: 11.5px; color: var(--gd); font-weight: 600; }
+.stat-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.stat { background: white; border: 1.5px solid var(--bo); border-radius: 9px; padding: 10px 14px; flex: 1; min-width: 110px; text-align: center; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--gd); }
+.stat-l { font-size: 10.5px; color: var(--mu); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <h1>🏛️ Government Subsidies — Full Guide for Annapoornafarams</h1>
+  <div class="sub">Central + AP State schemes · Mapped to your exact business · With who to contact and how to apply</div>
+  <div class="big">₹28 – 40 Lakhs <span>in subsidies + interest savings — realistic Year 1–2 claim: ₹25–35L</span></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('summary')">All Schemes</div>
+  <div class="tab" onclick="show('central')">Central Govt</div>
+  <div class="tab" onclick="show('state')">AP State</div>
+  <div class="tab" onclick="show('loans')">Loans & Credit</div>
+  <div class="tab" onclick="show('timeline')">Apply In This Order</div>
+  <div class="tab" onclick="show('contacts')">Who to Contact</div>
+</div>
+
+<!-- SUMMARY -->
+<div id="pane-summary" class="pane active">
+  <div class="stat-row">
+    <div class="stat"><div class="stat-v">₹10L</div><div class="stat-l">PMFME (food processing)</div></div>
+    <div class="stat"><div class="stat-v">₹6–7L</div><div class="stat-l">PKVY (organic farming)</div></div>
+    <div class="stat"><div class="stat-v">₹7–9L</div><div class="stat-l">DEDS (dairy/cows)</div></div>
+    <div class="stat"><div class="stat-v">₹3–5L</div><div class="stat-l">SMAM (machinery)</div></div>
+    <div class="stat"><div class="stat-v">₹16.8L</div><div class="stat-l">AIF interest savings</div></div>
+    <div class="stat"><div class="stat-v">90%</div><div class="stat-l">PM-KUSUM solar pump</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">📋 Scheme → Business Activity Mapping</div>
+    <table class="mtable">
+      <thead><tr><th>Your Activity</th><th>Scheme</th><th>Type</th><th class="r">Benefit</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Oil Mills + Millet Processing (City Hub)</strong></td><td>PMFME</td><td><span class="tag tu">Central</span></td><td class="r">35% subsidy on machinery, max ₹10L</td><td><span class="tag p1">First</span></td></tr>
+        <tr><td><strong>Organic Vegetable + Fruit Farming</strong></td><td>PKVY</td><td><span class="tag tu">Central</span></td><td class="r">₹50,000/hectare/3 yr = ~₹6L total</td><td><span class="tag p1">First</span></td></tr>
+        <tr><td><strong>Desi Cow Unit (15 cows + shed)</strong></td><td>DEDS (NABARD)</td><td><span class="tag tu">NABARD</span></td><td class="r">25% back-ended subsidy on project cost</td><td><span class="tag p1">First</span></td></tr>
+        <tr><td><strong>Mini Tractor, Weeder, Sprayer, Brush Cutter</strong></td><td>SMAM</td><td><span class="tag tu">Central</span></td><td class="r">25–50% off equipment cost</td><td><span class="tag p2">Month 1</span></td></tr>
+        <tr><td><strong>Solar Water Pump (drip irrigation)</strong></td><td>PM-KUSUM</td><td><span class="tag tu">Central</span></td><td class="r">Up to 90% subsidy</td><td><span class="tag p2">Month 1</span></td></tr>
+        <tr><td><strong>Drip Irrigation Upgrade</strong></td><td>PMKSY-PDMC</td><td><span class="tag tu">Central</span></td><td class="r">55% subsidy on drip system</td><td><span class="tag p2">Month 1</span></td></tr>
+        <tr><td><strong>Cold Storage (City Hub)</strong></td><td>NHM + NABARD RIDF</td><td><span class="tag tu">Central</span></td><td class="r">35–50% on cold storage</td><td><span class="tag p2">Month 2</span></td></tr>
+        <tr><td><strong>Vegetable + Fruit Orchard Setup</strong></td><td>NHM (AP)</td><td><span class="tag tg">Central/State</span></td><td class="r">40–50% on planting material + drip</td><td><span class="tag p2">Month 2</span></td></tr>
+        <tr><td><strong>Solar Electric Fence</strong></td><td>NHM / AP Horticulture</td><td><span class="tag tg">AP State</span></td><td class="r">50–75% subsidy</td><td><span class="tag p2">Month 2</span></td></tr>
+        <tr><td><strong>Organic Certification (FSSAI, NPOP)</strong></td><td>APEDA</td><td><span class="tag tu">Central</span></td><td class="r">50% reimbursement on cert cost</td><td><span class="tag p3">Month 3</span></td></tr>
+        <tr><td><strong>Collateral-free loan (whole project)</strong></td><td>CGTMSE</td><td><span class="tag tb">Credit</span></td><td class="r">No collateral needed, up to ₹2Cr</td><td><span class="tag p1">Before loan</span></td></tr>
+        <tr><td><strong>Processing / agri infra loan interest</strong></td><td>AIF</td><td><span class="tag tu">Central</span></td><td class="r">3% interest subvention, up to ₹2Cr loan</td><td><span class="tag p1">Before loan</span></td></tr>
+        <tr><td><strong>City hub processing incentives</strong></td><td>AP Food Processing Policy</td><td><span class="tag tg">AP State</span></td><td class="r">Electricity duty exempt + SGST refund 5 yr</td><td><span class="tag p3">Month 4</span></td></tr>
+        <tr><td><strong>Branding + market linkage</strong></td><td>ODOP, Vizag</td><td><span class="tag tg">AP State</span></td><td class="r">Exhibition stalls, GEM portal, packaging support</td><td><span class="tag p3">Month 4</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CENTRAL SCHEMES -->
+<div id="pane-central" class="pane">
+
+  <div class="sc" style="border-color:var(--bu);background:var(--bul)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--bu)">Ministry of Food Processing Industries</div>
+        <div class="sc-name" style="color:var(--bu)">PMFME — PM Formalisation of Micro Food Enterprises</div>
+        <div style="margin-top:4px"><span class="tag tg">Oil Mills</span><span class="tag tg">Millet Mill</span><span class="tag tg">Packaging Machines</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--bu);color:white">35% Subsidy</div>
+        <div class="sc-amount" style="color:var(--bu)">Max ₹10 Lakhs</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>What you get:</strong> 35% credit-linked capital subsidy on plant & machinery. For your 4 oil mills (₹18–24L) + millet mill (₹3L) + packaging machines (₹2L) = project ~₹23–29L → subsidy of <strong>₹8–10L</strong>.<br><br>
+      <strong>Also covers:</strong> ₹40K seed capital for working capital. Onboarding to e-commerce platforms. Brand development support.<br><br>
+      <strong>Apply through:</strong> APFPS (AP Food Processing Society). Loan must be from a scheduled bank. Subsidy is back-ended (released after repayment begins).
+    </div>
+    <div class="sc-action" style="color:var(--bu)">→ pmfme.mofpi.gov.in | State: APFPS Amaravati | District: DICO Vizag</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--gd);background:var(--gp)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--gd)">Ministry of Agriculture — organic farming</div>
+        <div class="sc-name" style="color:var(--gd)">PKVY — Paramparagat Krishi Vikas Yojana</div>
+        <div style="margin-top:4px"><span class="tag tg">Organic Farming</span><span class="tag tg">PGS Certification</span><span class="tag tg">Bio-inputs</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--gd);color:white">₹50K/hectare/3 yr</div>
+        <div class="sc-amount" style="color:var(--gd)">~₹6–7.5L for 12 acres</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>What you get:</strong> ₹50,000 per hectare per year for 3 years. 12 acres ≈ 5 hectares = ₹2.5L/year × 3 years = ₹7.5L. Covers: organic inputs (bio-fertilizer, neem, compost), PGS-India certification, value chain support, farm visits.<br><br>
+      <strong>How it works:</strong> Form a cluster of 20 farmers. You as anchor farmer bring 19 neighbouring farmers. District Agriculture Officer registers the cluster. Effectively pays for your organic certification + all bio-inputs for 3 years at zero out-of-pocket cost.
+    </div>
+    <div class="sc-action" style="color:var(--gd)">→ District Agriculture Officer (DAO), Vizag | Must form cluster of 20+ farmers</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--br);background:var(--bl)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--br)">NABARD — Dairy Entrepreneurship</div>
+        <div class="sc-name" style="color:var(--br)">DEDS — Dairy Entrepreneurship Development Scheme</div>
+        <div style="margin-top:4px"><span class="tag tb">Cow Shed</span><span class="tag tb">Desi Cows</span><span class="tag tb">Biogas Unit</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--br);color:white">25% Subsidy</div>
+        <div class="sc-amount" style="color:var(--br)">₹7–9.5L on cow unit</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>What you get:</strong> 25% back-ended subsidy (33.33% for SC/ST/Women) on dairy project cost. For 15 desi cows + shed (₹28–38L project) → subsidy of <strong>₹7–9.5L</strong>. NABARD channels through banks. Subsidy deposited to your loan account after 2 years of operation.<br><br>
+      <strong>Desi breeds specifically encouraged</strong> — Gir, Sahiwal, Tharparkar get preference. Also covers milking machines and milk processing equipment if added later.
+    </div>
+    <div class="sc-action" style="color:var(--br)">→ NABARD District Office, Vizag | Through any commercial bank | deds.nabard.org</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--am)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--am)">Ministry of Agriculture — mechanization</div>
+        <div class="sc-name" style="color:var(--am)">SMAM — Sub-Mission on Agricultural Mechanization</div>
+        <div style="margin-top:4px"><span class="tag ta">Mini Tractor</span><span class="tag ta">Power Weeder</span><span class="tag ta">Sprayer</span><span class="tag ta">Brush Cutter</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--am);color:white">25–50% Off</div>
+        <div class="sc-amount" style="color:var(--am)">₹3–5L on all machinery</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>CRITICAL RULE:</strong> Apply and get WRITTEN APPROVAL before buying any equipment. Do NOT buy first — subsidy is forfeited.<br><br>
+      <strong>Process:</strong> Register on agrimachinery.dac.gov.in → apply online → get approval → buy only from empanelled dealer → subsidy transferred via DBT after purchase proof submitted.<br><br>
+      <strong>AP-specific:</strong> YSR Yantra Seva scheme offers Custom Hiring Centers where you can rent equipment cheaply in Year 1 while SMAM approval is processing — then buy in Year 2 with subsidy.
+    </div>
+    <div class="sc-action" style="color:var(--am)">→ agrimachinery.dac.gov.in | District Agriculture Officer (DAO), Vizag | Apply Month 1, BEFORE buying</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--gm)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--gm)">Ministry of Agriculture — irrigation + solar</div>
+        <div class="sc-name" style="color:var(--gm)">PM-KUSUM (Solar Pump) + PMKSY PDMC (Drip)</div>
+        <div style="margin-top:4px"><span class="tag tg">Solar Pump</span><span class="tag tg">Drip Irrigation</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--gm);color:white">Up to 90%</div>
+        <div class="sc-amount" style="color:var(--gm)">₹1.5–3L effective benefit</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>PM-KUSUM (solar pump):</strong> Up to 90% subsidy in AP (Central 30% + State 60%). A 2HP solar pump costs ₹80K — you pay ₹8,000. Apply through APEPDCL Vizag.<br><br>
+      <strong>PMKSY-PDMC (drip):</strong> 55% subsidy for small/marginal farmers on drip installation. For 6 acres vegetables at ₹40K/acre = ₹2.4L project → ₹1.3L subsidy. Apply through AP Horticulture Dept.
+    </div>
+    <div class="sc-action" style="color:var(--gm)">→ Solar pump: APEPDCL Vizag | Drip: AP Horticulture Dept, Vizag</div>
+  </div>
+</div>
+
+<!-- AP STATE -->
+<div id="pane-state" class="pane">
+
+  <div class="sc" style="border-color:var(--gd);background:var(--gp)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--gd)">AP Horticulture Department / NHM</div>
+        <div class="sc-name" style="color:var(--gd)">National Horticulture Mission — AP Component</div>
+        <div style="margin-top:4px"><span class="tag tg">Vegetables</span><span class="tag tg">Fruit Orchard</span><span class="tag tg">Solar Fence</span><span class="tag tg">Nursery</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--gd);color:white">40–75% each item</div>
+        <div class="sc-amount" style="color:var(--gd)">₹2–4L combined</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      Apply per activity — multiple NHM components claimable same year:<br><br>
+      • <strong>Vegetable cultivation (new area):</strong> ₹15,000–25,000/hectare for seeds + inputs<br>
+      • <strong>Fruit orchard</strong> (papaya, guava, pomegranate): 40–50% on planting material<br>
+      • <strong>Solar Electric Fence:</strong> 50–75% — effective cost ₹30–70K instead of ₹1–1.8L<br>
+      • <strong>Shade net nursery:</strong> 50% — grow your own seedlings subsidised<br>
+      • <strong>Small Pack House:</strong> 35% subsidy on construction (for farm-level grading room)
+    </div>
+    <div class="sc-action" style="color:var(--gd)">→ District Horticulture Officer (DHO), Vizag | horticulture.ap.gov.in</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--pu);background:var(--pul)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--pu)">AP Industries & Commerce Dept / APFPS</div>
+        <div class="sc-name" style="color:var(--pu)">AP Food Processing Policy 2020–25</div>
+        <div style="margin-top:4px"><span class="tag tp">Oil Processing</span><span class="tag tp">City Hub</span><span class="tag tp">SGST Refund</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--pu);color:white">Stack on PMFME</div>
+        <div class="sc-amount" style="color:var(--pu)">₹4–9L over 5 years</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      Stacks on top of PMFME (central) — both apply to the same processing unit:<br><br>
+      • <strong>Capital subsidy:</strong> 25% on fixed capital in plant & machinery<br>
+      • <strong>Electricity duty exemption:</strong> 100% for 5 years — saves ₹30–50K/year running 4 oil mills<br>
+      • <strong>SGST reimbursement:</strong> 100% for 5 years — at ₹1Cr revenue with 5% GST = ₹5L refunded over 5 years<br>
+      • <strong>Stamp duty waiver:</strong> On lease deed for your Vizag processing space<br>
+      • <strong>Interest subsidy:</strong> 3% for 5 years on term loans
+    </div>
+    <div class="sc-action" style="color:var(--pu)">→ APFPS / investap.gov.in | Single desk clearance at Vizag Collectorate | DICO</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--te);background:var(--tl)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--te)">AP Agriculture Dept</div>
+        <div class="sc-name" style="color:var(--te)">YSR Rythu Bharosa + PM-Kisan + PMFBY Crop Insurance</div>
+        <div style="margin-top:4px"><span class="tag tt">Annual Income</span><span class="tag tt">Crop Insurance</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--te);color:white">₹13,500/yr direct</div>
+        <div class="sc-amount" style="color:var(--te)">Ongoing annually</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>YSR Rythu Bharosa + PM-Kisan:</strong> ₹13,500/year directly to your bank account (₹7,500 AP state + ₹6,000 PM-Kisan central). If not already receiving, register at Mee Seva / Rythu Seva Kendra immediately with land passbook + Aadhaar.<br><br>
+      <strong>PMFBY Crop Insurance:</strong> 1.5–2% premium for vegetable crops, rest paid by government. Covers losses from hail, flood, drought. Essential once growing commercially — apply each season through any bank or CSC.
+    </div>
+    <div class="sc-action" style="color:var(--te)">→ Rythu Bharosa: Mee Seva / Rythu Seva Kendra | Crop Insurance: any bank or CSC centre each season</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--am)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--am)">APIIC / DICO, Vizag</div>
+        <div class="sc-name" style="color:var(--am)">ODOP — One District One Product, Vizag</div>
+        <div style="margin-top:4px"><span class="tag ta">Branding</span><span class="tag ta">Exhibitions</span><span class="tag ta">GEM Portal</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--am);color:white">Non-financial</div>
+        <div class="sc-amount" style="color:var(--am)">Brand + market access</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      Free exhibition stalls at state + national agri fairs, inclusion in AP government procurement network, GEM portal (government e-marketplace) onboarding, packaging design support. Provides B2B market linkage to hotels, hospitals, government canteens — strong supplementary revenue channel alongside subscriptions.
+    </div>
+    <div class="sc-action" style="color:var(--am)">→ DICO Vizag | Apply after FSSAI + basic packaging ready (Month 4+)</div>
+  </div>
+</div>
+
+<!-- LOANS -->
+<div id="pane-loans" class="pane">
+
+  <div class="sc" style="border-color:var(--bu);background:var(--bul)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--bu)">Ministry of Finance / SIDBI</div>
+        <div class="sc-name" style="color:var(--bu)">CGTMSE — Collateral-Free Loan up to ₹2 Crore</div>
+        <div style="margin-top:4px"><span class="tag tu">No collateral</span><span class="tag tu">MSME registered</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--bu);color:white">No Collateral Needed</div>
+        <div class="sc-amount" style="color:var(--bu)">Up to ₹2 Crore</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>What this means:</strong> Register as MSME (free, 10 min on udyamregistration.gov.in). Then go to any scheduled bank and ask for a loan under CGTMSE. Government guarantees your loan — bank does NOT need your farm land or house as collateral.<br><br>
+      <strong>Never pledge your 12-acre farm land.</strong> Use CGTMSE instead. Stack with AIF (3% interest cut below) for maximum benefit. Effective rate: 7–9% instead of 12–14%.
+    </div>
+    <div class="sc-action" style="color:var(--bu)">→ Step 1: udyamregistration.gov.in (free, 10 min) → Step 2: Any scheduled bank — ask specifically for CGTMSE-backed loan</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--gd);background:var(--gp)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--gd)">Ministry of Agriculture</div>
+        <div class="sc-name" style="color:var(--gd)">AIF — Agriculture Infrastructure Fund</div>
+        <div style="margin-top:4px"><span class="tag tg">Processing Unit</span><span class="tag tg">Cold Storage</span><span class="tag tg">Pack House</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--gd);color:white">3% Interest Cut</div>
+        <div class="sc-amount" style="color:var(--gd)">₹16.8L saved over 7 years</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      <strong>3% interest subvention</strong> on loans up to ₹2Cr for agri-infrastructure (your oil mills, cold storage, processing unit all qualify). If bank loan is at 12%, AIF brings it to 9%.<br><br>
+      <strong>Calculation:</strong> ₹80L loan × 3% × 7 years = ₹16.8L saved in interest. This is the single biggest financial benefit in this entire list — apply before taking any loan.<br><br>
+      <strong>Also includes CGTMSE</strong> — so you get collateral-free + interest subsidy + PMFME capital subsidy all on one loan. Ask your bank to structure it this way.
+    </div>
+    <div class="sc-action" style="color:var(--gd)">→ agriinfra.dac.gov.in | Through bank — stack with CGTMSE + PMFME on same loan</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--am)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--am)">NABARD / Commercial Banks</div>
+        <div class="sc-name" style="color:var(--am)">Kisan Credit Card (KCC) — 4% Working Capital</div>
+        <div style="margin-top:4px"><span class="tag ta">Working capital</span><span class="tag ta">Raw material purchase</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--am);color:white">4% Interest</div>
+        <div class="sc-amount" style="color:var(--am)">Up to ₹3L revolving</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      Revolving credit at 4% per annum (government pays 3% subvention on 7% rate). Use for: buying millet/oilseed raw material from partner farmers, seasonal packaging supplies, input materials. Much cheaper than personal savings or overdraft.<br><br>
+      Apply at any cooperative or scheduled bank with land records + Aadhaar. Usually approved in 7–10 days for farmers with clear land records.
+    </div>
+    <div class="sc-action" style="color:var(--am)">→ Any cooperative bank or scheduled bank | Land passbook + Aadhaar + bank account | Approved in 7–10 days</div>
+  </div>
+
+  <div class="sc" style="border-color:var(--pu);background:var(--pul)">
+    <div class="sc-head">
+      <div>
+        <div class="sc-ministry" style="color:var(--pu)">MUDRA / Ministry of Finance</div>
+        <div class="sc-name" style="color:var(--pu)">MUDRA Tarun — ₹10L Without Collateral</div>
+        <div style="margin-top:4px"><span class="tag tp">Micro enterprise</span><span class="tag tp">Fast approval</span></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sc-sub-badge" style="background:var(--pu);color:white">No Collateral</div>
+        <div class="sc-amount" style="color:var(--pu)">₹5L–10L</div>
+      </div>
+    </div>
+    <div class="sc-detail">
+      ₹5L–10L collateral-free for micro enterprises. Use for smaller equipment — delivery bikes (₹2.5L), battery sprayers, brush cutters, subscription software setup.<br><br>
+      <strong>Stacking strategy:</strong> MUDRA Tarun (₹10L) + CGTMSE term loan (₹70–90L) + KCC (₹3L) = ~₹1Cr in credit without pledging your farm land. Apply all three in parallel in Month 1.
+    </div>
+    <div class="sc-action" style="color:var(--pu)">→ Any PSU bank or MUDRA-registered MFI | mudra.org.in | Approved in 7–14 days</div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div id="pane-timeline" class="pane">
+  <div class="note" style="margin-bottom:14px"><strong>Critical rule:</strong> For SMAM (machinery) — get approval BEFORE buying. For PMFME — apply BEFORE taking bank loan. Wrong order = subsidy forfeited. Follow this sequence exactly.</div>
+
+  <div class="tl-item">
+    <div class="tl-dot" style="background:var(--re)">1</div>
+    <div class="tl-body">
+      <div class="tl-month">Week 1–2 · Free, online — do these first</div>
+      <div class="tl-title">Register Everything That Unlocks Other Schemes</div>
+      <div class="tl-desc">Without these registrations, you cannot apply for anything else.</div>
+      <div class="tl-schemes" style="margin-top:6px">
+        <span class="tag tu">Udyam/MSME Registration</span> → udyamregistration.gov.in (10 min, free, Aadhaar-based)<br>
+        <span class="tag tg">YSR Rythu Bharosa + PM-Kisan</span> → Mee Seva with land passbook<br>
+        <span class="tag ta">GST Registration</span> → gst.gov.in<br>
+        <span class="tag tb">Company/LLP Registration</span> → mca.gov.in
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot" style="background:var(--re)">2</div>
+    <div class="tl-body">
+      <div class="tl-month">Month 1 · Before any purchase or loan</div>
+      <div class="tl-title">SMAM + PM-KUSUM + PMFME + AIF + CGTMSE + DEDS</div>
+      <div class="tl-desc">Visit DAO Vizag for SMAM approval. Visit NABARD Vizag for DEDS. Go to SBI/Bank of Baroda and say: "I want PMFME + AIF + CGTMSE structured loan." One bank visit, three benefits stacked.</div>
+      <div class="tl-schemes" style="margin-top:6px">
+        <span class="tag ta">SMAM → DAO Vizag (before buying machines)</span>
+        <span class="tag tg">PM-KUSUM → APEPDCL Vizag</span>
+        <span class="tag tu">PMFME+AIF+CGTMSE → SBI Agri Branch</span>
+        <span class="tag tb">DEDS → NABARD Vizag</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot" style="background:var(--re)">3</div>
+    <div class="tl-body">
+      <div class="tl-month">Month 1–3 · Organic cluster formation</div>
+      <div class="tl-title">PKVY — Form Cluster of 20 Neighbouring Farmers</div>
+      <div class="tl-desc">Talk to neighbours near your 12-acre farm. You need 20 farmers total — you're the cluster leader. DAO registers, PGS-India certifies, ₹50K/hectare/year flows for 3 years. Funds your organic certification + all bio-inputs free.</div>
+      <div class="tl-schemes" style="margin-top:6px"><span class="tag tg">PKVY → District Agriculture Officer, Vizag</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot" style="background:var(--am)">4</div>
+    <div class="tl-body">
+      <div class="tl-month">Month 2–3 · Horticulture</div>
+      <div class="tl-title">NHM — Orchard + Solar Fence + Drip + Nursery</div>
+      <div class="tl-desc">Visit DHO (District Horticulture Officer) Vizag. Apply for all NHM components: fruit orchard planting, solar fence (most urgent — do first), shade net nursery, drip extension.</div>
+      <div class="tl-schemes" style="margin-top:6px"><span class="tag tg">NHM → DHO Vizag | AP Horticulture Dept</span><span class="tag tg">PMKSY Drip → same visit</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot" style="background:var(--am)">5</div>
+    <div class="tl-body">
+      <div class="tl-month">Month 3–6 · After processing starts</div>
+      <div class="tl-title">AP Food Processing Policy + APEDA + ODOP</div>
+      <div class="tl-desc">Once FSSAI in hand and processing operational. Apply for electricity duty exemption, SGST reimbursement. Register with APEDA for certification support. Register with DICO for ODOP branding benefits and government exhibitions.</div>
+      <div class="tl-schemes" style="margin-top:6px">
+        <span class="tag tp">AP Food Processing → APFPS / DICO</span>
+        <span class="tag ta">APEDA → apeda.gov.in</span>
+        <span class="tag ta">ODOP → DICO Vizag</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--gp);border:1.5px solid var(--gm);border-radius:9px;padding:14px 16px;margin-top:4px">
+    <div style="font-size:13px;font-weight:800;color:var(--gd);margin-bottom:8px">💰 Total Subsidy Potential — If All Schemes Claimed</div>
+    <table class="mtable">
+      <thead><tr><th>Scheme</th><th class="r">Estimated Benefit</th></tr></thead>
+      <tbody>
+        <tr><td>PMFME (35% on oil mills + processing)</td><td class="r">₹8–10L</td></tr>
+        <tr><td>PKVY (₹50K/ha × 5ha × 3 yr)</td><td class="r">₹6–7.5L</td></tr>
+        <tr><td>DEDS (25% on dairy unit)</td><td class="r">₹7–9.5L</td></tr>
+        <tr><td>SMAM (machinery subsidies)</td><td class="r">₹3–5L</td></tr>
+        <tr><td>PM-KUSUM + PMKSY (solar pump + drip)</td><td class="r">₹1.5–2.5L</td></tr>
+        <tr><td>NHM (orchard + fence + shade net)</td><td class="r">₹1–2L</td></tr>
+        <tr><td>AIF interest subvention (3% × ₹80L × 7yr)</td><td class="r">₹16.8L</td></tr>
+        <tr><td>AP Food Processing — SGST + electricity (5 yr)</td><td class="r">₹4.5–8.5L</td></tr>
+        <tr class="tot"><td><strong>Total Potential</strong></td><td class="r"><strong>₹48–62L</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="tip" style="margin-top:10px"><strong>Realistic target:</strong> Claim ₹25–35L in Year 1–2. Some schemes (PKVY, DEDS, AIF) take 6–18 months to process. Design the business to be viable without subsidies — they reduce the loan burden, not replace capital.</div>
+  </div>
+</div>
+
+<!-- CONTACTS -->
+<div id="pane-contacts" class="pane">
+  <div class="g2">
+    <div>
+      <div class="ct">📍 Vizag Offices to Visit (Priority Order)</div>
+      <div class="contact">
+        <div class="contact-name">District Agriculture Officer (DAO) — Vizag</div>
+        <div class="contact-role">Agriculture Department, Collectorate complex</div>
+        <div class="contact-for">For: SMAM, PKVY, PMKSY drip, PM-Kisan, KCC, crop insurance</div>
+      </div>
+      <div class="contact">
+        <div class="contact-name">District Horticulture Officer (DHO) — Vizag</div>
+        <div class="contact-role">AP Horticulture Dept, Vizag</div>
+        <div class="contact-for">For: NHM (orchard, solar fence, shade net nursery, pack house)</div>
+      </div>
+      <div class="contact">
+        <div class="contact-name">NABARD District Development Manager — Vizag</div>
+        <div class="contact-role">NABARD, Vizag</div>
+        <div class="contact-for">For: DEDS (dairy), RIDF (cold storage), guidance on all NABARD schemes</div>
+      </div>
+      <div class="contact">
+        <div class="contact-name">DICO — District Industries Centre, Vizag</div>
+        <div class="contact-role">Collectorate compound, Vizag</div>
+        <div class="contact-for">For: PMFME, ODOP, MSME support, AP Food Processing Policy</div>
+      </div>
+      <div class="contact">
+        <div class="contact-name">APEPDCL — Vizag Division Office</div>
+        <div class="contact-role">Electricity dept, Vizag</div>
+        <div class="contact-for">For: PM-KUSUM solar pump, electricity duty exemption</div>
+      </div>
+      <div class="contact">
+        <div class="contact-name">SBI / Bank of Baroda — Agri Branch Vizag</div>
+        <div class="contact-role">Ask for: "PMFME + AIF + CGTMSE structured loan"</div>
+        <div class="contact-for">Best bank for stacking all three benefits on one loan</div>
+      </div>
+    </div>
+    <div>
+      <div class="ct">📄 Documents to Keep Ready (for All Applications)</div>
+      <div style="font-size:12px;line-height:2.3;background:var(--gr);padding:14px;border-radius:8px">
+        ✅ Aadhaar card (all family members)<br>
+        ✅ PAN Card (personal + company)<br>
+        ✅ Land passbook / patta (12 acres)<br>
+        ✅ Bank account statements (6 months)<br>
+        ✅ Udyam/MSME registration certificate<br>
+        ✅ Company / LLP incorporation certificate<br>
+        ✅ FSSAI license (once obtained)<br>
+        ✅ GST certificate<br>
+        ✅ DPR — Detailed Project Report (one doc for all)<br>
+        ✅ Machinery quotations from dealers (for SMAM)<br>
+        ✅ Passport size photos (most schemes require)
+      </div>
+
+      <div style="background:var(--bul);border:1.5px solid var(--bu);border-radius:8px;padding:14px;margin-top:10px">
+        <div style="font-size:13px;font-weight:800;color:var(--bu);margin-bottom:6px">📝 One DPR, All Schemes</div>
+        <div style="font-size:12px;line-height:1.65;color:#2d3a60">
+          Prepare one <strong>Detailed Project Report (DPR)</strong> covering your full business plan. Submit to PMFME, NABARD, bank, DEDS — all accept the same document with minor tweaks.<br><br>
+          Cost to prepare: <strong>₹15–25K</strong> (CA or NABARD-empanelled consultant in Vizag).<br><br>
+          Value unlocked: <strong>₹25–35L in Year 1–2 subsidies</strong>. Best ROI spend in the entire project.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function show(n) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pane-' + n).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

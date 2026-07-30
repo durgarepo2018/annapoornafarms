@@ -260,5 +260,65 @@ Build a vertically integrated, automation-first organic food brand in Vizag — 
 
 ---
 
-*Plan created: July 2026 | Location: Vizag, Andhra Pradesh, India*
+## Farm Mechanization — Equipment List
+
+Automation-first. Farm Manager + 1 helper runs 12 acres. No daily labor dependency.
+
+| Equipment | Brand / Type | Cost | Labor Replaced |
+|---|---|---|---|
+| Compact Mini Tractor (20–25 HP) | Mahindra JIVO / VST Shakti / Kubota | ₹4.5–6.5L | 4–5 laborers for tilling/transport |
+| Rotavator + Inter-row Weeder attachment | For mini tractor | ₹70K–1.2L | 3–4 manual hoers |
+| Walk-Behind Power Weeder (5–7 HP) | VST / Kamco | ₹80K–1.1L | 2–3 hand weeders |
+| 2× Battery Brush Cutters | Honda / Makita battery | ₹36–56K | 3–4 manual grass cutters |
+| 2× Battery Power Sprayers (16L) | Any reliable brand | ₹16–24K | 2 manual sprayers |
+| Solar Electric Fence (12 acre perimeter) | Solar energizer | ₹1–1.8L | Night watchman + crop loss |
+| Tractor Trolley (1-ton) | Farm trailer | ₹50–80K | 6 head-loaders |
+| Seedling Nursery (shade net + pro trays) | — | ₹40–70K | Replaces market seedling purchase |
+| Solar Water Pump (2 HP) | APEPDCL approved | ₹8–20K (after 90% subsidy) | Zero electricity cost for irrigation |
+| **Total Mechanization** | | **₹9–14L** (₹5.5–8L after subsidies) | |
+
+**Labor savings:** ₹20–27K/month = ₹2.4–3.2L/year
+**Break-even on machinery investment:** 2.5–3 years
+
+---
+
+## Government Subsidies — Full Stack
+
+**Total Potential: ₹48–61 Lakhs in subsidies + interest savings**
+(Realistic Year 1–2 claim: ₹25–35L)
+
+### Apply in This Exact Order
+
+| Priority | Scheme | What For | Benefit | Where |
+|---|---|---|---|---|
+| **Do First** | Udyam/MSME Registration | Unlocks all other schemes | Free | udyamregistration.gov.in |
+| **Do First** | PM-Kisan + YSR Rythu Bharosa | Annual farm support | ₹13,500/year | Mee Seva / DAO |
+| **Before buying machines** | SMAM | Mini tractor, weeder, sprayers, brush cutters | 25–50% off equipment | DAO Vizag (get approval FIRST) |
+| **Before bank loan** | PMFME + AIF + CGTMSE | Oil mills + millet processing unit | ₹10L subsidy + 3% interest cut + no collateral | SBI Agri Branch + APFPS |
+| **Month 1–2** | DEDS (NABARD) | Cow shed + 15 desi cows | 25% back-ended subsidy (~₹7–9.5L) | NABARD Vizag |
+| **Month 1–2** | PM-KUSUM | Solar water pump | Up to 90% subsidy | APEPDCL Vizag |
+| **Month 1–2** | PMKSY (Per Drop More Crop) | Drip irrigation upgrade | 55% subsidy | AP Horticulture Dept |
+| **Month 1–3** | PKVY | Organic certification + bio-inputs | ₹50K/hectare/3 yr = ~₹6L total | DAO (form cluster of 20 farmers) |
+| **Month 2–3** | NHM (AP) | Fruit orchard, solar fence, nursery | 40–75% on each | DHO Vizag |
+| **Month 3–6** | AP Food Processing Policy | Electricity duty, SGST reimbursement | ₹4.5–8.5L over 5 years | APFPS / DICO Vizag |
+| **Month 3–6** | APEDA | Certification support, market linkage | 50% on certification cost | apeda.gov.in |
+| **Month 4–6** | ODOP (Vizag) | Branding, exhibitions, GEM portal | Non-financial but valuable | DICO Vizag |
+
+### Key Contacts in Vizag
+
+- **District Agriculture Officer (DAO):** SMAM, PKVY, PMKSY, KCC
+- **District Horticulture Officer (DHO):** NHM, solar fence, orchards
+- **NABARD District Office:** DEDS dairy, RIDF cold storage
+- **DICO (District Industries Centre):** PMFME, ODOP, MSME schemes
+- **APEPDCL Vizag:** PM-KUSUM solar pump
+- **SBI Agri Branch:** PMFME + AIF + CGTMSE structured loan
+
+### One Document to Rule Them All
+Prepare a **DPR (Detailed Project Report)** — one comprehensive document submitted to all schemes.
+Cost to prepare: ₹15–25K (CA or NABARD-empanelled consultant). Unlocks ₹25–35L in Year 1 subsidies.
+
+---
+
+*Plan created: July 2026 | Last updated: July 2026*
+*Location: Vizag, Andhra Pradesh, India*
 *All estimates in Indian Rupees (₹). Amounts in Lakhs (L) and Crores (Cr).*

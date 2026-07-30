@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapoornafarams — Two-Hub Operational Model</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f4ef; color: #2d2a26; font-size: 14px; }
+:root {
+  --gd: #2d5a27; --gm: #4a8c42; --gl: #7db870; --gp: #e8f5e4;
+  --am: #c47c1a; --al: #fdf3e0;
+  --br: #6b4226; --bl: #f5ede6;
+  --te: #1a7a6e; --tl: #e0f5f2;
+  --bu: #1a5fa8; --bul: #e3eef8;
+  --re: #b53a2f; --rl: #fdecea;
+  --gr: #f0ece6; --bo: #ddd5c8; --mu: #7a7060;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 16px; }
+.header { background: var(--gd); color: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+.header h1 { font-size: 19px; font-weight: 800; }
+.header .sub { font-size: 12px; opacity: 0.75; margin-top: 3px; }
+.header .pills { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.pill { background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; }
+.pill.changed { background: var(--am); color: white; }
+.tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab { padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; background: white; border: 1.5px solid var(--bo); color: var(--mu); white-space: nowrap; }
+.tab:hover { border-color: var(--gm); color: var(--gd); }
+.tab.active { background: var(--gd); color: white; border-color: var(--gd); }
+.pane { display: none; } .pane.active { display: block; }
+.card { background: white; border-radius: 10px; border: 1.5px solid var(--bo); padding: 16px 18px; margin-bottom: 12px; }
+.ct { font-size: 13px; font-weight: 700; color: var(--gd); margin-bottom: 10px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media (max-width: 620px) { .g2, .g3 { grid-template-columns: 1fr; } }
+.note { background: var(--al); border-left: 3px solid var(--am); border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 11.5px; color: #5a4010; margin-top: 8px; }
+.note strong { color: var(--am); }
+.hl { background: var(--gp); border: 1.5px solid var(--gm); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 12.5px; color: #2d3a2a; line-height: 1.65; }
+.hl strong { color: var(--gd); }
+.mtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mtable th { background: var(--gd); color: white; padding: 7px 9px; text-align: left; font-size: 11px; }
+.mtable td { padding: 6px 9px; border-bottom: 1px solid var(--bo); vertical-align: top; }
+.mtable tr:last-child td { border-bottom: none; }
+.mtable tr:nth-child(even) td { background: var(--gr); }
+.mtable .tot td { background: var(--gp); font-weight: 700; color: var(--gd); }
+.r { text-align: right; }
+.hub-row { display: flex; gap: 0; align-items: stretch; margin-bottom: 14px; }
+.hub { flex: 1; border-radius: 10px; padding: 16px; }
+.hub-farm { background: var(--gp); border: 2px solid var(--gm); }
+.hub-city { background: var(--bul); border: 2px solid var(--bu); }
+.hub-arrow { display: flex; align-items: center; justify-content: center; padding: 0 10px; flex-direction: column; gap: 4px; font-size: 11px; color: var(--mu); font-weight: 600; }
+.hub-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+.hub-farm .hub-title { color: var(--gd); }
+.hub-city .hub-title { color: var(--bu); }
+.hub-dist { font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+.hub-farm .hub-dist { color: var(--gm); }
+.hub-city .hub-dist { color: var(--bu); }
+.hub-item { font-size: 12px; padding: 5px 8px; border-radius: 5px; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 7px; }
+.hub-farm .hub-item { background: rgba(74,140,66,0.12); }
+.hub-city .hub-item { background: rgba(26,95,168,0.1); }
+.hub-item .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.hub-farm .dot { background: var(--gm); }
+.hub-city .dot { background: var(--bu); }
+.you-badge { background: var(--gd); color: white; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+.auto-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bo); }
+.auto-item:last-child { border-bottom: none; }
+.auto-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; white-space: nowrap; }
+.auto-full { background: var(--gp); color: var(--gd); }
+.auto-semi { background: var(--al); color: var(--am); }
+.auto-manual { background: var(--rl); color: var(--re); }
+.auto-title { font-size: 12.5px; font-weight: 700; }
+.auto-desc { font-size: 11.5px; color: var(--mu); margin-top: 2px; }
+.auto-cost { font-size: 11px; color: var(--bu); font-weight: 600; margin-top: 2px; }
+.day-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--bo); align-items: flex-start; }
+.day-row:last-child { border-bottom: none; }
+.day-time { font-size: 11px; font-weight: 700; color: var(--gd); min-width: 70px; }
+.day-loc { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+.loc-city { background: var(--bul); color: var(--bu); }
+.loc-farm { background: var(--gp); color: var(--gd); }
+.loc-both { background: var(--al); color: var(--am); }
+.day-desc { font-size: 12px; }
+.inv-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--bo); font-size: 12.5px; }
+.inv-row:last-child { border-bottom: none; }
+.inv-name { font-weight: 600; }
+.inv-sub { font-size: 11px; color: var(--mu); }
+.inv-amt { font-weight: 700; color: var(--am); text-align: right; }
+.total-row { background: var(--gp); padding: 10px 12px; border-radius: 7px; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; color: var(--gd); margin-top: 8px; }
+.rbar { margin-bottom: 10px; }
+.rb-label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; margin-bottom: 3px; }
+.rb-bg { height: 18px; background: var(--gr); border-radius: 4px; overflow: hidden; }
+.rb-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 10.5px; font-weight: 700; color: white; }
+.krow { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.kpi { background: white; border: 1.5px solid var(--bo); border-radius: 9px; padding: 10px 14px; text-align: center; flex: 1; min-width: 100px; }
+.kpi-v { font-size: 19px; font-weight: 800; color: var(--gd); }
+.kpi-l { font-size: 10.5px; color: var(--mu); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header">
+  <h1>🌿 Annapoornafarams — Revised Two-Hub Model</h1>
+  <div class="sub">You live in Vizag · Farm runs remotely · Value-addition is your business · Middle class is your market</div>
+  <div class="pills">
+    <span class="pill changed">Land Already Owned ✓</span>
+    <span class="pill changed">Farm Already Established ✓</span>
+    <span class="pill">2-Hub Model</span>
+    <span class="pill">Automation-First</span>
+    <span class="pill">Middle Class Pricing</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('model')">Two-Hub Model</div>
+  <div class="tab" onclick="show('auto')">Automation Plan</div>
+  <div class="tab" onclick="show('founder')">Your Daily Role</div>
+  <div class="tab" onclick="show('pricing')">Middle-Class Pricing</div>
+  <div class="tab" onclick="show('invest')">Revised Investment</div>
+  <div class="tab" onclick="show('revenue')">Revenue Plan</div>
+</div>
+
+<div id="pane-model" class="pane active">
+  <div class="note" style="margin-bottom:12px">
+    <strong>Core Insight:</strong> Because your farm is 70 km away, split the business in two. The <strong>farm produces raw material</strong>; the <strong>Vizag hub does all value addition, packaging, and delivery.</strong> You manage everything from Vizag. One good farm manager handles the farm.
+  </div>
+  <div class="hub-row">
+    <div class="hub hub-farm">
+      <div class="hub-title">🌾 Farm Hub</div>
+      <div class="hub-dist">70 km from Vizag · Managed by live-in Farm Manager</div>
+      <div class="hub-item"><div class="dot"></div><div>Fresh vegetables — 6 acres in rotation (8–10 varieties)</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Local fruits — papaya, guava, lemon, sapota, pomegranate (2.5 acres)</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Desi cow unit — manure, A2 milk, biogas (15 Gir/Sahiwal)</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Fodder zone — napier grass, self-sustaining cow feed</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Vermicompost pits (sell surplus to local farmers)</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Remote monitoring — CCTV + IoT + daily WhatsApp report</div></div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--gd);font-weight:600">You visit: Once a fortnight · Monitor daily via phone</div>
+    </div>
+    <div class="hub-arrow">
+      <div style="font-size:22px">→</div>
+      <div>Produce<br>2–3×/week</div>
+      <div style="font-size:22px">←</div>
+      <div>Instructions<br>via phone</div>
+    </div>
+    <div class="hub hub-city">
+      <div class="hub-title">🏙️ Vizag City Hub</div>
+      <div class="hub-dist">Rented 1500–2000 sqft · This is where you work</div>
+      <div class="hub-item"><div class="dot"></div><div>4× Electric cold press oil machines (groundnut, sesame, coconut, sunflower)</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Millet flour mill — ragi, jowar, bajra from partner farmers</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Auto sealing + labeling machines</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Subscription box assembly and dispatch</div></div>
+      <div class="hub-item"><div class="dot"></div><div>3-ton cold storage for fresh produce</div></div>
+      <div class="hub-item"><div class="dot"></div><div>WhatsApp Business bot — orders, payments, delivery slots</div></div>
+      <div class="hub-item"><div class="dot"></div><div>Customer relations, delivery coordination</div></div>
+      <div style="margin-top:10px">
+        <span class="you-badge">You are based here</span>
+        <div style="font-size:11.5px;color:var(--bu);font-weight:600">Drop kids at school → come here → run the business</div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">🚚 Raw Material Flow (Farm → City, 2–3× per week)</div>
+      <div style="font-size:12px;line-height:1.7;color:#3a3630">
+        Farm Manager loads fresh vegetables, fruits, and raw material into pickup truck. Driver brings to Vizag city hub — city hub processes, packs, ships to customers. <strong>No raw material sits idle.</strong>
+        <div class="note"><strong>Key hire:</strong> Driver who does Farm↔City runs also does last-mile delivery in Vizag — one role, two functions, saves ₹15–18K/month.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">📱 Remote Farm Control (from Vizag)</div>
+      <div class="auto-item" style="padding:6px 0;border-bottom:1px solid var(--bo)">
+        <div style="font-size:20px">📷</div><div><div class="auto-title" style="font-size:12px">CCTV (6 cameras)</div><div class="auto-desc">Watch farm, shed, fields live from phone. ₹60–80K installed.</div></div>
+      </div>
+      <div class="auto-item" style="padding:6px 0;border-bottom:1px solid var(--bo)">
+        <div style="font-size:20px">💧</div><div><div class="auto-title" style="font-size:12px">Auto Drip Irrigation</div><div class="auto-desc">Timer/phone-controlled. No human needed for watering.</div></div>
+      </div>
+      <div class="auto-item" style="padding:6px 0;border-bottom:1px solid var(--bo)">
+        <div style="font-size:20px">📊</div><div><div class="auto-title" style="font-size:12px">Daily WhatsApp Report</div><div class="auto-desc">Farm manager sends photos daily — cows, crops, harvest status.</div></div>
+      </div>
+      <div class="auto-item" style="padding:6px 0">
+        <div style="font-size:20px">⚡</div><div><div class="auto-title" style="font-size:12px">Solar Electric Fence</div><div class="auto-desc">Auto animal protection 24/7. No night watchman needed.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">👥 Minimum Team — Full Operation</div>
+    <table class="mtable">
+      <thead><tr><th>Role</th><th>Location</th><th>Count</th><th class="r">Monthly Cost</th><th>What they do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Farm Manager</strong></td><td>Farm (live-in)</td><td>1</td><td class="r">₹25–32K</td><td>Daily farm ops, cows, irrigation, harvest coordination</td></tr>
+        <tr><td><strong>Farm Helper</strong></td><td>Farm</td><td>1 perm + 1–2 casual</td><td class="r">₹12–18K</td><td>Field work, cow care, loading produce</td></tr>
+        <tr><td><strong>Driver-cum-Delivery</strong></td><td>Farm↔City</td><td>1</td><td class="r">₹18–22K</td><td>Farm runs 3×/week + city deliveries</td></tr>
+        <tr><td><strong>Processing Staff</strong></td><td>City Hub</td><td>2</td><td class="r">₹24–30K</td><td>Oil pressing, packaging, labeling, box assembly</td></tr>
+        <tr><td><strong>Delivery Boys (bikes)</strong></td><td>City</td><td>1–2</td><td class="r">₹12–15K</td><td>Last-mile apartment delivery</td></tr>
+        <tr><td><strong>You (Founder)</strong></td><td>City Hub</td><td>1</td><td class="r">—</td><td>Brand, sales, RWA outreach, oversight, finance</td></tr>
+        <tr class="tot"><td><strong>Total Payroll</strong></td><td></td><td>7–9 people</td><td class="r"><strong>₹91–1.17L/mo</strong></td><td>Lean team — automation handles the rest</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="pane-auto" class="pane">
+  <div class="hl"><strong>Design Principle:</strong> Every manual task that happens more than 3× a week should be automated. You run this from Vizag — manual labor = dependency = things breaking when you're not there.</div>
+  <div class="card">
+    <div class="ct">⚙️ City Hub — Machines Do the Work</div>
+    <div class="auto-item"><div class="auto-badge auto-full">FULLY AUTO</div><div><div class="auto-title">4× Electric Cold Press Oil Machines</div><div class="auto-desc">Staff loads raw oilseed, machine presses and filters. One operator can run 2 machines. Output: 30–50L/day/machine.</div><div class="auto-cost">₹4.5–6L each | Brands: Rajkumar, Bühler, Coimbatore-made</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-full">FULLY AUTO</div><div><div class="auto-title">Auto Pouch Sealer + Date Printer</div><div class="auto-desc">Staff loads filled pouches, machine seals and prints MFG/EXP date. 500–1000 pouches/day.</div><div class="auto-cost">₹80K–1.5L</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-full">FULLY AUTO</div><div><div class="auto-title">Semi-Auto Label Applicator</div><div class="auto-desc">Applies labels to bottles/pouches uniformly. Works for oils, millet packs, sundried pouches. 5× faster than manual.</div><div class="auto-cost">₹1–2L</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-full">FULLY AUTO</div><div><div class="auto-title">WhatsApp Business API Order Bot</div><div class="auto-desc">Auto order confirmation, delivery booking, payment link. Customers order on WhatsApp — zero staff effort for order management.</div><div class="auto-cost">₹3–8K/month (Interakt/Wati/AiSensy)</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-semi">SEMI AUTO</div><div><div class="auto-title">Electric Millet Flour Mill (Stone Chakki)</div><div class="auto-desc">Staff loads grain, machine grinds and sifts. 50–100 kg/hour. One operator, two machines possible.</div><div class="auto-cost">₹2.5–4L</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-semi">SEMI AUTO</div><div><div class="auto-title">Subscription Management System</div><div class="auto-desc">Auto generates next week's delivery list, invoices, reminders. Staff just packs the box.</div><div class="auto-cost">₹2–5K/month (Zoho / Shopify / custom)</div></div></div>
+  </div>
+  <div class="card">
+    <div class="ct">🌾 Farm — Remote-Run Automation</div>
+    <div class="auto-item"><div class="auto-badge auto-full">FULLY AUTO</div><div><div class="auto-title">App-Controlled Drip Irrigation</div><div class="auto-desc">Solar-powered, phone-controlled timer. No daily manual watering. Alerts if pressure drops.</div><div class="auto-cost">₹1.5–3L upgrade if needed | Saves 2 worker-hours/day</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-full">FULLY AUTO</div><div><div class="auto-title">Solar Electric Fence (perimeter)</div><div class="auto-desc">24/7 animal protection — wild boar, monkeys, stray cattle kept out. No night watchman. Solar powered.</div><div class="auto-cost">₹30–70K after NHM subsidy</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-full">FULLY AUTO</div><div><div class="auto-title">Biogas from Cow Dung</div><div class="auto-desc">Cow dung → biogas → powers farm lights and water heater. Reduces electricity + diesel dependency.</div><div class="auto-cost">₹4–6L setup | Near-zero running cost</div></div></div>
+    <div class="auto-item"><div class="auto-badge auto-manual">NEEDS PEOPLE</div><div><div class="auto-title">Cow Care, Milking, Vegetable Harvest</div><div class="auto-desc">Still needs humans — Farm Manager + 1 helper. Cannot be eliminated but contained to a small team with good SOPs.</div><div class="auto-cost">₹37–47K/month total farm labor</div></div></div>
+  </div>
+</div>
+
+<div id="pane-founder" class="pane">
+  <div class="card" style="background:var(--gp);border-color:var(--gm)">
+    <div style="font-size:13px;font-weight:700;color:var(--gd);margin-bottom:6px">Your Life as the Founder — Based in Vizag</div>
+    <div style="font-size:12.5px;color:#3a3630;line-height:1.7">You are the <strong>brand, sales, and strategy person</strong>. The farm manager runs the farm. The machines run the processing. Your job: build relationships with apartment RWAs, manage the brand online, watch the numbers, and make key decisions. You do NOT need to be at the farm daily.</div>
+  </div>
+  <div class="card">
+    <div class="ct">📅 A Typical Weekday (You in Vizag)</div>
+    <div class="day-row"><div class="day-time">7:00 AM</div><div class="day-loc loc-city">City</div><div class="day-desc">Drop kids at school. Check WhatsApp — farm manager's daily photo + overnight orders.</div></div>
+    <div class="day-row"><div class="day-time">8:30 AM</div><div class="day-loc loc-city">City Hub</div><div class="day-desc">Review today's order list (auto-generated). Brief 2 processing staff on what to pack.</div></div>
+    <div class="day-row"><div class="day-time">9–11 AM</div><div class="day-loc loc-city">City Hub</div><div class="day-desc">Oil machines running (staff operating). You handle accounts, supplier payments, social media.</div></div>
+    <div class="day-row"><div class="day-time">11 AM–1 PM</div><div class="day-loc loc-city">Field</div><div class="day-desc">Visit 1–2 apartment RWA presidents. Demo subscription box. Hand out sample oil bottle.</div></div>
+    <div class="day-row"><div class="day-time">2–4 PM</div><div class="day-loc loc-city">City Hub</div><div class="day-desc">Dispatch delivery driver with today's orders. Quick quality check on random SKUs.</div></div>
+    <div class="day-row"><div class="day-time">4–5:30 PM</div><div class="day-loc loc-both">Flexible</div><div class="day-desc">Supplier calls, review weekly sales data, plan next week's stock. Check farm CCTV on phone.</div></div>
+    <div class="day-row"><div class="day-time">6 PM</div><div class="day-loc loc-city">City</div><div class="day-desc">Pick up kids. Family time. WhatsApp bot handles overnight orders automatically.</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">✅ Your Focus Areas</div>
+      <div style="font-size:12px;line-height:2.1">Brand building & social media<br>RWA / apartment society tie-ups<br>Subscription growth & retention<br>B2B: restaurants, gyms, dieticians<br>Farmer partner relationships<br>Financial oversight & FSSAI compliance<br>New product development decisions</div>
+    </div>
+    <div class="card">
+      <div class="ct">🚫 What You Delegate Completely</div>
+      <div style="font-size:12px;line-height:2.1">Daily farm operations → Farm Manager<br>Cow care + milking → Farm staff<br>Oil pressing → Staff + machines<br>Packing & labeling → City hub staff<br>Farm↔City transport → Driver<br>Last-mile delivery → Delivery boys<br>Order routing → WhatsApp bot</div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-pricing" class="pane">
+  <div class="note" style="margin-bottom:12px"><strong>Middle class principle:</strong> Price like a trusted neighbour — better quality than supermarket, slightly more than commodity rate, clearly explained why. Volume + loyalty beats high margin per unit.</div>
+  <div class="g2">
+    <div class="card">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--mu);margin-bottom:10px">🥜 Cold Pressed Oils</div>
+      <table class="mtable"><thead><tr><th>Product</th><th>Pack</th><th class="r">Price</th><th class="r">Margin</th></tr></thead><tbody>
+        <tr><td>Groundnut Oil</td><td>500ml/1L/5L</td><td class="r">₹270/₹520/₹2,400</td><td class="r">~42%</td></tr>
+        <tr><td>Gingelly/Sesame</td><td>500ml/1L</td><td class="r">₹220/₹400</td><td class="r">~45%</td></tr>
+        <tr><td>Coconut Oil</td><td>500ml/1L</td><td class="r">₹250/₹470</td><td class="r">~40%</td></tr>
+        <tr><td>Sunflower Oil</td><td>1L/5L</td><td class="r">₹230/₹1,050</td><td class="r">~38%</td></tr>
+      </tbody></table>
+      <div class="note">Sell 5L cans to middle-class families — monthly repeat purchase, high volume, low delivery effort.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--mu);margin-bottom:10px">🌾 Millet & Organic Products</div>
+      <table class="mtable"><thead><tr><th>Product</th><th>Pack</th><th class="r">Price</th><th class="r">Margin</th></tr></thead><tbody>
+        <tr><td>Ragi Flour</td><td>500g/1kg</td><td class="r">₹70/₹130</td><td class="r">~55%</td></tr>
+        <tr><td>Jowar Flour</td><td>500g/1kg</td><td class="r">₹60/₹115</td><td class="r">~52%</td></tr>
+        <tr><td>Multigrain Atta</td><td>1kg/5kg</td><td class="r">₹150/₹680</td><td class="r">~48%</td></tr>
+        <tr><td>Instant Ragi Dosa Mix</td><td>500g</td><td class="r">₹120</td><td class="r">~60%</td></tr>
+        <tr><td>A2 Desi Ghee</td><td>250g/500g</td><td class="r">₹350/₹650</td><td class="r">~50%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--mu);margin-bottom:10px">📦 Subscription Box Tiers (Middle-Class)</div>
+    <div class="g3">
+      <div style="background:var(--gp);padding:12px;border-radius:8px">
+        <div style="font-weight:800;color:var(--gd);font-size:14px">₹799/month</div>
+        <div style="font-size:11px;color:var(--gd);margin-bottom:8px">Starter Box</div>
+        <div style="font-size:12px;line-height:1.7">Seasonal veg mix (1.5kg)<br>1 fruit variety (500g)<br>500ml groundnut oil<br>500g millet flour</div>
+      </div>
+      <div style="background:var(--al);padding:12px;border-radius:8px">
+        <div style="font-weight:800;color:var(--am);font-size:14px">₹1,299/month</div>
+        <div style="font-size:11px;color:var(--am);margin-bottom:8px">Family Box ⭐ Core</div>
+        <div style="font-size:12px;line-height:1.7">Veg mix (2.5kg) + herbs<br>2 fruit varieties (1kg)<br>500ml oil + 500g millet<br>100g desi ghee</div>
+      </div>
+      <div style="background:var(--bl);padding:12px;border-radius:8px">
+        <div style="font-weight:800;color:var(--br);font-size:14px">₹1,899/month</div>
+        <div style="font-size:11px;color:var(--br);margin-bottom:8px">Premium Box</div>
+        <div style="font-size:12px;line-height:1.7">All above + 1L oil<br>Specialty millet mix<br>A2 milk 1L or seasonal<br>Priority delivery slot</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-invest" class="pane">
+  <div class="note" style="margin-bottom:12px"><strong>Farm land already owned + established</strong> — saves ₹20–40L vs starting from scratch. Invest only in upgrades and value-addition infrastructure.</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">🌾 Farm Upgrades</div>
+      <div class="inv-row"><div><div class="inv-name">Cow Shed + 15 Desi Cows</div><div class="inv-sub">If not already; Gir/Sahiwal</div></div><div class="inv-amt">₹28–38L</div></div>
+      <div class="inv-row"><div><div class="inv-name">Vermicompost + Biogas</div></div><div class="inv-amt">₹4–6L</div></div>
+      <div class="inv-row"><div><div class="inv-name">CCTV + IoT remote monitoring</div></div><div class="inv-amt">₹60–80K</div></div>
+      <div class="inv-row"><div><div class="inv-name">Drip irrigation upgrade</div><div class="inv-sub">If not automated</div></div><div class="inv-amt">₹1–2L after subsidy</div></div>
+      <div style="background:var(--gp);padding:8px 10px;border-radius:6px;display:flex;justify-content:space-between;font-weight:700;color:var(--gd);font-size:13px;margin-top:8px"><span>Farm Sub-Total</span><span>₹34–47L</span></div>
+    </div>
+    <div class="card">
+      <div class="ct">🏙️ Vizag City Hub</div>
+      <div class="inv-row"><div><div class="inv-name">Rent + Fitout (1500–2000 sqft)</div><div class="inv-sub">3 months advance + interiors</div></div><div class="inv-amt">₹8–14L</div></div>
+      <div class="inv-row"><div><div class="inv-name">4× Electric Oil Expellers</div><div class="inv-sub">Biggest investment, biggest return</div></div><div class="inv-amt">₹18–24L</div></div>
+      <div class="inv-row"><div><div class="inv-name">Millet Flour Mill</div></div><div class="inv-amt">₹2.5–4L</div></div>
+      <div class="inv-row"><div><div class="inv-name">Auto Sealer + Label Applicator</div></div><div class="inv-amt">₹1.5–3L</div></div>
+      <div class="inv-row"><div><div class="inv-name">3-Ton Cold Storage</div></div><div class="inv-amt">₹4–6L</div></div>
+      <div class="inv-row"><div><div class="inv-name">Pickup Truck + 2 Electric Bikes</div></div><div class="inv-amt">₹10–15L</div></div>
+      <div style="background:var(--bul);padding:8px 10px;border-radius:6px;display:flex;justify-content:space-between;font-weight:700;color:var(--bu);font-size:13px;margin-top:8px"><span>City Hub Sub-Total</span><span>₹44–66L</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">📋 Other Costs</div>
+    <div class="inv-row"><div><div class="inv-name">Brand + Packaging Design</div></div><div class="inv-amt">₹2–4L</div></div>
+    <div class="inv-row"><div><div class="inv-name">Website + WhatsApp Bot + Subscription System</div></div><div class="inv-amt">₹2–4L</div></div>
+    <div class="inv-row"><div><div class="inv-name">Licenses (FSSAI, GST, Company, Organic Cert)</div></div><div class="inv-amt">₹2–4L</div></div>
+    <div class="inv-row"><div><div class="inv-name">Launch Marketing (samples, RWA demos)</div></div><div class="inv-amt">₹3–5L</div></div>
+    <div class="inv-row"><div><div class="inv-name">Working Capital (4–5 months)</div></div><div class="inv-amt">₹18–26L</div></div>
+  </div>
+  <div class="total-row"><span>Total Investment (Revised)</span><span>₹1.05 – 1.56 Crores</span></div>
+  <div class="note" style="margin-top:10px"><strong>After subsidies</strong> (₹25–35L claimed in Year 1–2), effective investment drops to <strong>₹70–1.1 Crores</strong>. See the Government Subsidies guide for full details.</div>
+</div>
+
+<div id="pane-revenue" class="pane">
+  <div class="krow">
+    <div class="kpi"><div class="kpi-v">Month 4</div><div class="kpi-l">First oil sales</div></div>
+    <div class="kpi"><div class="kpi-v">Month 5</div><div class="kpi-l">First subscribers</div></div>
+    <div class="kpi"><div class="kpi-v">Month 18</div><div class="kpi-l">Break-even</div></div>
+    <div class="kpi"><div class="kpi-v">Year 3</div><div class="kpi-l">₹1.3–2Cr revenue</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">📊 Revenue by Stream</div>
+    <div class="rbar"><div class="rb-label"><span>Cold Pressed Oils (4 mills)</span><span>₹60–80L/yr (Y3)</span></div><div class="rb-bg"><div class="rb-fill" style="width:100%;background:var(--gd)">Biggest driver</div></div></div>
+    <div class="rbar"><div class="rb-label"><span>Subscriptions (600 families @ ₹1,299 avg)</span><span>₹36–60L/yr</span></div><div class="rb-bg"><div class="rb-fill" style="width:72%;background:var(--gm)">Recurring monthly</div></div></div>
+    <div class="rbar"><div class="rb-label"><span>Millet Value-Added Products</span><span>₹18–30L/yr</span></div><div class="rb-bg"><div class="rb-fill" style="width:40%;background:var(--am)">High margin 50–60%</div></div></div>
+    <div class="rbar"><div class="rb-label"><span>A2 Ghee + Vermicompost</span><span>₹10–18L/yr</span></div><div class="rb-bg"><div class="rb-fill" style="width:24%;background:var(--br)">From cows</div></div></div>
+    <div class="rbar"><div class="rb-label"><span>B2B (restaurants, gyms)</span><span>₹10–15L/yr</span></div><div class="rb-bg"><div class="rb-fill" style="width:18%;background:var(--te)">Supplementary</div></div></div>
+    <div style="background:var(--gp);padding:10px 12px;border-radius:7px;display:flex;justify-content:space-between;font-weight:800;color:var(--gd);font-size:15px;margin-top:12px"><span>Year 3 Total</span><span>₹1.34 – 2.03 Crores</span></div>
+  </div>
+</div>
+
+</div>
+<script>
+function show(n) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pane-' + n).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

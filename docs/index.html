@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapoornafarams — Project Hub</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f4ef; color: #2d2a26; font-size: 14px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px; }
+.hdr { background: linear-gradient(135deg, #1a3d5c 0%, #2d5a27 60%, #4a8c42 100%); color: white; border-radius: 14px; padding: 28px 30px; margin-bottom: 22px; }
+.hdr-top { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.logo { font-size: 40px; }
+.brand { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+.tagline { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+.hdr-desc { font-size: 13px; opacity: 0.85; line-height: 1.7; max-width: 580px; }
+.stats { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.stat { background: rgba(255,255,255,0.18); border-radius: 8px; padding: 8px 14px; text-align: center; }
+.stat-v { font-size: 18px; font-weight: 900; }
+.stat-l { font-size: 10px; opacity: 0.8; margin-top: 1px; }
+.section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #7a7060; margin-bottom: 10px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+@media(max-width:580px) { .cards { grid-template-columns: 1fr; } }
+.card { background: white; border-radius: 11px; border: 1.5px solid #ddd5c8; padding: 18px 20px; text-decoration: none; color: inherit; transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s; display: flex; flex-direction: column; }
+.card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.1); border-color: #4a8c42; transform: translateY(-2px); }
+.card-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #aaa098; margin-bottom: 4px; }
+.card-icon { font-size: 28px; margin-bottom: 8px; }
+.card-title { font-size: 15px; font-weight: 800; color: #2d2a26; margin-bottom: 6px; }
+.card-desc { font-size: 12px; color: #5a5248; line-height: 1.65; flex: 1; }
+.card-tabs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+.tab-tag { font-size: 10.5px; background: #f0ece6; color: #7a7060; padding: 2px 7px; border-radius: 20px; font-weight: 600; }
+.card-arrow { margin-top: 12px; font-size: 12px; font-weight: 700; color: #4a8c42; }
+.footer { background: white; border-radius: 11px; border: 1.5px solid #ddd5c8; padding: 16px 20px; font-size: 12px; color: #7a7060; line-height: 1.8; }
+.footer strong { color: #2d2a26; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="hdr-top">
+      <div class="logo">🌾</div>
+      <div>
+        <div class="brand">Annapoornafarams</div>
+        <div class="tagline">Organic Farm · Vizag City Hub · Value-Added Brand</div>
+      </div>
+    </div>
+    <div class="hdr-desc">
+      12-acre established farm (70km from Vizag) + city processing &amp; delivery hub. Cold-pressed oils, millet products, fresh organic subscription boxes — served to middle-class Vizag families.
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-v">6</div><div class="stat-l">Revenue Streams</div></div>
+      <div class="stat"><div class="stat-v">12 Acres</div><div class="stat-l">Own Farm</div></div>
+      <div class="stat"><div class="stat-v">4 Units</div><div class="stat-l">Cold Press Oil Mills</div></div>
+      <div class="stat"><div class="stat-v">₹1.05–1.56Cr</div><div class="stat-l">Total Investment</div></div>
+      <div class="stat"><div class="stat-v">₹28–40L</div><div class="stat-l">Subsidy Potential</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Project Plan — Interactive Guides</div>
+  <div class="cards">
+
+    <a class="card" href="01_project_overview.html">
+      <div class="card-num">Guide 01</div>
+      <div class="card-icon">📋</div>
+      <div class="card-title">Project Overview</div>
+      <div class="card-desc">Full business plan — vision, all 6 revenue streams, phased investment, team structure, licenses needed, and risk matrix. Start here for the big picture.</div>
+      <div class="card-tabs">
+        <span class="tab-tag">Overview</span>
+        <span class="tab-tag">Business Streams</span>
+        <span class="tab-tag">Investment Phases</span>
+        <span class="tab-tag">Revenue Plan</span>
+        <span class="tab-tag">Risks</span>
+      </div>
+      <div class="card-arrow">Open Guide →</div>
+    </a>
+
+    <a class="card" href="02_two_hub_operational_model.html">
+      <div class="card-num">Guide 02</div>
+      <div class="card-icon">🏙️</div>
+      <div class="card-title">Two-Hub Operational Model</div>
+      <div class="card-desc">Farm hub (raw material) vs Vizag city hub (processing + delivery). Automation plan, your daily role as founder, middle-class pricing, revised investment breakdown.</div>
+      <div class="card-tabs">
+        <span class="tab-tag">Hub Model</span>
+        <span class="tab-tag">Automation</span>
+        <span class="tab-tag">Daily Role</span>
+        <span class="tab-tag">Pricing</span>
+      </div>
+      <div class="card-arrow">Open Guide →</div>
+    </a>
+
+    <a class="card" href="03_farm_crop_sourcing.html">
+      <div class="card-num">Guide 03</div>
+      <div class="card-icon">🌱</div>
+      <div class="card-title">Farm Layout, Crops & Sourcing</div>
+      <div class="card-desc">What grows on your 12 acres vs what you buy from partner farmers. Full crop availability calendar (15 crops × 12 months), zone layout, subscription box contents per tier.</div>
+      <div class="card-tabs">
+        <span class="tab-tag">Farm Zones</span>
+        <span class="tab-tag">Crop Calendar</span>
+        <span class="tab-tag">Sourcing Model</span>
+        <span class="tab-tag">Subscription Box</span>
+      </div>
+      <div class="card-arrow">Open Guide →</div>
+    </a>
+
+    <a class="card" href="04_farm_machinery.html">
+      <div class="card-num">Guide 04</div>
+      <div class="card-icon">🚜</div>
+      <div class="card-title">Farm Machinery & Automation</div>
+      <div class="card-desc">9 machines to replace 5–8 daily laborers. Mini tractor, power weeder, solar fence, battery sprayer, electric oil expellers. Subsidy per machine, payback period, before/after comparison.</div>
+      <div class="card-tabs">
+        <span class="tab-tag">9 Machines</span>
+        <span class="tab-tag">SMAM Subsidy</span>
+        <span class="tab-tag">Labor Savings</span>
+        <span class="tab-tag">Payback Period</span>
+      </div>
+      <div class="card-arrow">Open Guide →</div>
+    </a>
+
+    <a class="card" href="05_govt_subsidies.html" style="grid-column: span 2;">
+      <div class="card-num">Guide 05</div>
+      <div class="card-icon">🏛️</div>
+      <div class="card-title">Government Subsidies — Full Guide</div>
+      <div class="card-desc">₹48–62L in potential subsidies across 13 schemes — PMFME, PKVY, DEDS, SMAM, PM-KUSUM, NHM, AIF, CGTMSE, AP Food Processing Policy. "Apply in this order" timeline, who to contact in Vizag, document checklist, and realistic year-1 target of ₹25–35L.</div>
+      <div class="card-tabs">
+        <span class="tab-tag">All Schemes</span>
+        <span class="tab-tag">Central Govt</span>
+        <span class="tab-tag">AP State</span>
+        <span class="tab-tag">Loans & Credit</span>
+        <span class="tab-tag">Apply Timeline</span>
+        <span class="tab-tag">Who to Contact</span>
+      </div>
+      <div class="card-arrow">Open Guide →</div>
+    </a>
+
+  </div>
+
+  <div class="section-title">Full Plan Document</div>
+  <div class="footer">
+    <strong>PROJECT_PLAN.md</strong> — Full written plan with all sections: vision, farm details, two-hub model, revenue streams, investment phasing, crop calendar, machinery list, subsidy guide with contact table, team structure, licenses, and risk register.<br>
+    Open it from the repo root: <strong>PROJECT_PLAN.md</strong>
+  </div>
+
+</div>
+</body>
+</html>

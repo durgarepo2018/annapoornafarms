@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapoornafarams — Project Overview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f4ef; color: #2d2a26; font-size: 14px; }
+
+  :root {
+    --green-dark: #2d5a27;
+    --green-mid: #4a8c42;
+    --green-light: #7db870;
+    --green-pale: #e8f5e4;
+    --amber: #c47c1a;
+    --amber-light: #fdf3e0;
+    --brown: #6b4226;
+    --brown-light: #f5ede6;
+    --teal: #1a7a6e;
+    --teal-light: #e0f5f2;
+    --red: #b53a2f;
+    --red-light: #fdecea;
+    --grey: #f0ece6;
+    --border: #ddd5c8;
+    --text-muted: #7a7060;
+  }
+
+  .wrapper { max-width: 1000px; margin: 0 auto; padding: 16px; }
+
+  .header { background: var(--green-dark); color: white; border-radius: 12px; padding: 24px 28px; margin-bottom: 18px; }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+  .header .tagline { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+  .header .meta { display: flex; gap: 20px; margin-top: 14px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.12); border-radius: 6px; padding: 6px 12px; font-size: 12px; }
+  .meta-item span { display: block; font-size: 11px; opacity: 0.7; margin-bottom: 1px; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { padding: 8px 14px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; background: white; border: 1.5px solid var(--border); color: var(--text-muted); transition: all 0.15s; white-space: nowrap; }
+  .tab:hover { border-color: var(--green-mid); color: var(--green-dark); }
+  .tab.active { background: var(--green-dark); color: white; border-color: var(--green-dark); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .card { background: white; border-radius: 10px; border: 1.5px solid var(--border); padding: 18px 20px; margin-bottom: 14px; }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .stream { border-radius: 9px; padding: 14px 16px; border: 1.5px solid var(--border); }
+  .stream-icon { font-size: 24px; margin-bottom: 6px; }
+  .stream-title { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+  .stream-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px; }
+  .stream-products { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag { font-size: 10.5px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .tag-green { background: var(--green-pale); color: var(--green-dark); }
+  .tag-amber { background: var(--amber-light); color: var(--amber); }
+  .tag-brown { background: var(--brown-light); color: var(--brown); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+
+  .phase { border-left: 3px solid var(--green-mid); padding-left: 16px; margin-bottom: 18px; position: relative; }
+  .phase::before { content: ''; position: absolute; left: -7px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--green-mid); border: 2px solid white; }
+  .phase-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .phase-title { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+  .phase-period { font-size: 11px; color: var(--text-muted); background: var(--grey); padding: 2px 8px; border-radius: 4px; }
+  .phase-cost { font-size: 13px; font-weight: 700; color: var(--amber); }
+  .phase-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+  .phase-item { background: var(--grey); border-radius: 6px; padding: 7px 10px; font-size: 11.5px; }
+  .phase-item .item-name { font-weight: 600; color: #2d2a26; }
+  .phase-item .item-cost { color: var(--amber); font-size: 11px; margin-top: 1px; }
+
+  .chart-row { margin-bottom: 10px; }
+  .chart-label { font-size: 11.5px; font-weight: 600; margin-bottom: 3px; color: #2d2a26; display: flex; justify-content: space-between; }
+  .chart-bar-bg { height: 20px; background: var(--grey); border-radius: 4px; overflow: hidden; }
+  .chart-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 10.5px; font-weight: 700; color: white; }
+
+  .rev-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .rev-table th { background: var(--green-dark); color: white; padding: 8px 10px; text-align: left; font-size: 11px; }
+  .rev-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  .rev-table tr:last-child td { border-bottom: none; }
+  .rev-table tr:nth-child(even) td { background: var(--grey); }
+  .rev-table .total td { background: var(--green-pale); font-weight: 700; color: var(--green-dark); }
+  .rev-table .amt { text-align: right; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: white; border: 1.5px solid var(--border); border-radius: 9px; padding: 12px 14px; text-align: center; }
+  .kpi-value { font-size: 20px; font-weight: 800; color: var(--green-dark); }
+  .kpi-label { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
+
+  .note { background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 11.5px; color: #5a4010; margin-top: 10px; }
+  .note strong { color: var(--amber); }
+
+  .summary-boxes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sum-box { border-radius: 8px; padding: 12px 14px; }
+  .sum-box .val { font-size: 18px; font-weight: 800; }
+  .sum-box .lbl { font-size: 11px; margin-top: 3px; }
+  .sum-green { background: var(--green-pale); color: var(--green-dark); }
+  .sum-amber { background: var(--amber-light); color: var(--amber); }
+  .sum-brown { background: var(--brown-light); color: var(--brown); }
+  .sum-teal { background: var(--teal-light); color: var(--teal); }
+
+  .compliance-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .compliance-item:last-child { border-bottom: none; }
+  .comp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-mid); margin-top: 4px; flex-shrink: 0; }
+  .comp-title { font-size: 12.5px; font-weight: 700; color: #2d2a26; }
+  .comp-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+  .comp-cost { font-size: 11px; font-weight: 600; color: var(--amber); margin-top: 3px; }
+
+  .team-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .team-item:last-child { border-bottom: none; }
+  .team-role { font-weight: 600; }
+  .team-count { color: var(--text-muted); }
+  .team-salary { color: var(--amber); font-weight: 600; }
+
+  .risk-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .risk-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; align-self: flex-start; white-space: nowrap; flex-shrink: 0; }
+  .risk-high { background: #fde8e8; color: #b53a2f; }
+  .risk-med { background: var(--amber-light); color: var(--amber); }
+  .risk-low { background: var(--green-pale); color: var(--green-dark); }
+  .risk-content .risk-title { font-size: 12.5px; font-weight: 700; }
+  .risk-content .risk-mit { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div style="font-size:11px;opacity:0.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Project Plan — Vizag, India</div>
+    <h1>🌿 Annapoornafarams</h1>
+    <div class="tagline">Organic & Millet Value-Added Foods · Cold Pressed Oils · Fresh Vegetables & Fruits · Community Subscription Delivery</div>
+    <div class="meta">
+      <div class="meta-item"><span>Land</span>12 Acres (already established), 70 km from Vizag</div>
+      <div class="meta-item"><span>Project Horizon</span>24–36 Months</div>
+      <div class="meta-item"><span>Total Investment</span>₹1.02 – 1.45 Crores</div>
+      <div class="meta-item"><span>Break-Even</span>Month 18</div>
+      <div class="meta-item"><span>Target Revenue Y3</span>₹1.2 – 1.9 Cr/Year</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('overview')">Overview</div>
+    <div class="tab" onclick="showTab('streams')">Business Streams</div>
+    <div class="tab" onclick="showTab('phases')">Investment Phases</div>
+    <div class="tab" onclick="showTab('revenue')">Revenue Plan</div>
+    <div class="tab" onclick="showTab('team')">Team & Ops</div>
+    <div class="tab" onclick="showTab('compliance')">Licenses</div>
+    <div class="tab" onclick="showTab('risks')">Risks</div>
+  </div>
+
+  <div id="tab-overview" class="tab-content active">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-value">6</div><div class="kpi-label">Revenue Streams</div></div>
+      <div class="kpi"><div class="kpi-value">4</div><div class="kpi-label">Oil Mills</div></div>
+      <div class="kpi"><div class="kpi-value">12 ac</div><div class="kpi-label">Farm Land (owned)</div></div>
+      <div class="kpi"><div class="kpi-value">15</div><div class="kpi-label">Desi Cows</div></div>
+      <div class="kpi"><div class="kpi-value">Month 4</div><div class="kpi-label">First Revenue</div></div>
+      <div class="kpi"><div class="kpi-value">600+</div><div class="kpi-label">Target Subscribers Y3</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Vision & Strategy</div>
+      <div style="font-size:12.5px;line-height:1.7;color:#3a3630;">
+        Transform already-established 12 acres near Vizag into a <strong>vertically integrated organic agri-business</strong>. The farm grows fresh vegetables and local fruits — supplied to Vizag families via subscription. Cold pressed oils and millet products are produced at a <strong>Vizag city hub</strong> from raw materials sourced from partner farmers. <strong>Founder lives in Vizag</strong>. Farm runs under a live-in manager with remote monitoring. Automation minimizes manual labor throughout.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">💰 Investment Summary</div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Farm Upgrades (cows, irrigation, CCTV)</span><span>₹35–50L</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar" style="width:70%;background:var(--green-dark)">Farm</div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>City Hub (oil mills, packaging, cold storage)</span><span>₹40–55L</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar" style="width:65%;background:var(--green-mid)">City Hub</div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Farm Machinery (tractor, weeder, etc.)</span><span>₹9–14L</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar" style="width:22%;background:var(--amber)">Machinery</div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Working Capital (4–5 months)</span><span>₹18–26L</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar" style="width:30%;background:var(--teal)">Buffer</div></div>
+        </div>
+        <div class="note">After government subsidies (₹25–35L claimed in Year 1–2), effective investment drops to under ₹90L.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📈 Revenue Ramp</div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Year 1 (partial ops)</span><span>₹28–51L</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar" style="width:22%;background:var(--green-light)">Ramping</div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Year 2 (full production)</span><span>₹86–147L</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar" style="width:58%;background:var(--green-mid)">Scaling</div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Year 3 (scaled + 600 subs)</span><span>₹1.2–1.9 Cr</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar" style="width:100%;background:var(--green-dark)">Full Revenue</div></div>
+        </div>
+        <div class="note"><strong>Cold pressed oil mills</strong> are the primary profit engine. Getting all 4 to 80%+ utilization by Year 2 covers all operating costs.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-streams" class="tab-content">
+    <div class="grid-2">
+      <div class="stream card">
+        <div class="stream-icon">🥜</div>
+        <div class="stream-title">Cold Pressed Oils (4 Electric Mills)</div>
+        <div class="stream-desc">4 automated electric expeller machines in Vizag city hub. Raw oilseeds sourced from partner farmers. Biggest revenue stream, 42–50% margins.</div>
+        <div class="stream-products">
+          <span class="tag tag-amber">Groundnut ₹270–520</span>
+          <span class="tag tag-amber">Gingelly ₹220–400</span>
+          <span class="tag tag-amber">Coconut ₹250–470</span>
+          <span class="tag tag-amber">Sunflower ₹230–460</span>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">
+          <div>5L cans for middle-class families = high volume, repeat purchase</div>
+          <div style="color:var(--green-dark);font-weight:600;margin-top:3px">Year 3 potential: ₹60–80L/year</div>
+        </div>
+      </div>
+
+      <div class="stream card">
+        <div class="stream-icon">🥦</div>
+        <div class="stream-title">Fresh Vegetables & Fruits (Own Farm)</div>
+        <div class="stream-desc">Subscription box hero. 6 acres vegetables in rotation + 2.5 acres local fruits. 10–12 different produce available every month year-round.</div>
+        <div class="stream-products">
+          <span class="tag tag-green">Tomato</span><span class="tag tag-green">Brinjal</span><span class="tag tag-green">Okra</span><span class="tag tag-green">Drumstick</span>
+          <span class="tag tag-green">Papaya</span><span class="tag tag-green">Guava</span><span class="tag tag-green">Lemon</span><span class="tag tag-green">Sapota</span>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">
+          <div>"Grown on our 12-acre farm, 70km from Vizag, harvested fresh"</div>
+          <div style="color:var(--green-dark);font-weight:600;margin-top:3px">Channelled through subscription boxes</div>
+        </div>
+      </div>
+
+      <div class="stream card">
+        <div class="stream-icon">🌾</div>
+        <div class="stream-title">Organic & Millet Value-Added Products</div>
+        <div class="stream-desc">Millets sourced from partner farmers. Processed and branded in city hub. High margin (50–60%), premium branded positioning.</div>
+        <div class="stream-products">
+          <span class="tag tag-brown">Ragi Flour ₹70/500g</span>
+          <span class="tag tag-brown">Jowar Flour ₹60/500g</span>
+          <span class="tag tag-brown">Multigrain Atta ₹150/kg</span>
+          <span class="tag tag-brown">Ragi Dosa Mix ₹120/500g</span>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">
+          <div style="color:var(--green-dark);font-weight:600;">Year 3 potential: ₹18–30L/year</div>
+        </div>
+      </div>
+
+      <div class="stream card">
+        <div class="stream-icon">🐄</div>
+        <div class="stream-title">Cow Unit — A2 Dairy + Organic Manure</div>
+        <div class="stream-desc">15 Gir/Sahiwal desi cows. Manure feeds the farm (zero fertilizer cost). A2 milk and ghee as premium products. Biogas powers farm.</div>
+        <div class="stream-products">
+          <span class="tag tag-green">Vermicompost ₹10/kg</span>
+          <span class="tag tag-green">A2 Desi Ghee ₹350/250g</span>
+          <span class="tag tag-green">Biogas (free energy)</span>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">
+          <div style="color:var(--green-dark);font-weight:600;">Year 3 potential: ₹10–18L/year</div>
+        </div>
+      </div>
+
+      <div class="stream card">
+        <div class="stream-icon">📦</div>
+        <div class="stream-title">Community Subscription Delivery</div>
+        <div class="stream-desc">Monthly boxes to apartments and gated communities. Fresh produce from farm + oils + millet products. Middle-class pricing, high retention.</div>
+        <div class="stream-products">
+          <span class="tag tag-amber">Starter ₹799/mo</span>
+          <span class="tag tag-amber">Family ₹1,299/mo</span>
+          <span class="tag tag-amber">Premium ₹1,899/mo</span>
+          <span class="tag tag-amber">Oil Plan ₹2,700/mo</span>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">
+          <div>Target: 600 subscribers by Year 3</div>
+          <div style="color:var(--green-dark);font-weight:600;margin-top:3px">Year 3 potential: ₹36–60L/year</div>
+        </div>
+      </div>
+
+      <div class="stream card">
+        <div class="stream-icon">🏪</div>
+        <div class="stream-title">Walk-in / B2B Sales (City Hub)</div>
+        <div class="stream-desc">Direct retail from city hub, plus B2B to local restaurants, gyms, dieticians, hotels. Oils and ghee are easiest B2B products to place.</div>
+        <div class="stream-products">
+          <span class="tag tag-teal">Restaurants (bulk oil)</span>
+          <span class="tag tag-teal">Gyms (millet products)</span>
+          <span class="tag tag-teal">Dieticians (A2 ghee)</span>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">
+          <div style="color:var(--green-dark);font-weight:600;">Supplementary revenue — adds 15–20% to total</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-phases" class="tab-content">
+    <div class="phase">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 1 — Farm Upgrade + Brand Setup</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Register company, upgrade farm, buy cows, apply for all subsidies</div>
+        </div>
+        <div style="text-align:right">
+          <div class="phase-period">Months 1–4</div>
+          <div class="phase-cost">₹35–50L</div>
+        </div>
+      </div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="item-name">Company + GST + MSME Registration</div><div class="item-cost">₹30–50K</div></div>
+        <div class="phase-item"><div class="item-name">FSSAI Central License</div><div class="item-cost">₹15–20K</div></div>
+        <div class="phase-item"><div class="item-name">Organic Cert (PGS-India via PKVY)</div><div class="item-cost">₹0 (PKVY funded)</div></div>
+        <div class="phase-item"><div class="item-name">Cow Shed + 15 Desi Cows</div><div class="item-cost">₹28–38L</div></div>
+        <div class="phase-item"><div class="item-name">Vermicompost + Biogas Unit</div><div class="item-cost">₹4–6L</div></div>
+        <div class="phase-item"><div class="item-name">CCTV + IoT Remote Monitoring</div><div class="item-cost">₹70–80K</div></div>
+        <div class="phase-item"><div class="item-name">Drip Irrigation Upgrade</div><div class="item-cost">₹1–2L (after subsidy)</div></div>
+        <div class="phase-item"><div class="item-name">Branding + Website + WhatsApp Bot</div><div class="item-cost">₹4–6L</div></div>
+        <div class="phase-item"><div class="item-name">Apply for all govt subsidies</div><div class="item-cost">₹15–25K (DPR consultant)</div></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 2 — City Hub + Machinery</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Oil mills, processing, packaging, farm machinery, first vegetable crop</div>
+        </div>
+        <div style="text-align:right">
+          <div class="phase-period">Months 3–7</div>
+          <div class="phase-cost">₹49–69L</div>
+        </div>
+      </div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="item-name">City Hub Rent + Fitout (1500–2000 sqft)</div><div class="item-cost">₹8–14L</div></div>
+        <div class="phase-item"><div class="item-name">4× Electric Oil Expeller Machines</div><div class="item-cost">₹18–24L</div></div>
+        <div class="phase-item"><div class="item-name">Millet Flour Mill (electric chakki)</div><div class="item-cost">₹2.5–4L</div></div>
+        <div class="phase-item"><div class="item-name">Auto Pouch Sealer + Label Applicator</div><div class="item-cost">₹1.5–3L</div></div>
+        <div class="phase-item"><div class="item-name">3-Ton Cold Storage</div><div class="item-cost">₹4–6L</div></div>
+        <div class="phase-item"><div class="item-name">Mini Tractor + Attachments</div><div class="item-cost">₹5.5–8L (after subsidy)</div></div>
+        <div class="phase-item"><div class="item-name">Power Weeder + Sprayers + Brush Cutters</div><div class="item-cost">₹1.5–2.5L (after subsidy)</div></div>
+        <div class="phase-item"><div class="item-name">Solar Electric Fence (12 acres)</div><div class="item-cost">₹30–70K (after subsidy)</div></div>
+        <div class="phase-item"><div class="item-name">Solar Water Pump</div><div class="item-cost">₹8–20K (after 90% subsidy)</div></div>
+        <div class="phase-item"><div class="item-name">Pickup Truck / Tempo (Farm↔City)</div><div class="item-cost">₹8–12L</div></div>
+        <div class="phase-item"><div class="item-name">2× Electric Delivery Bikes</div><div class="item-cost">₹1.5–2.5L</div></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 3 — Market Entry + Subscriptions</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px">First 100 subscribers, RWA demos, oil sales scaling</div>
+        </div>
+        <div style="text-align:right">
+          <div class="phase-period">Months 5–12</div>
+          <div class="phase-cost">₹5–10L</div>
+        </div>
+      </div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="item-name">Community Outreach + RWA Demos</div><div class="item-cost">₹1–2L</div></div>
+        <div class="phase-item"><div class="item-name">Sample Boxes for Pilots (20 families)</div><div class="item-cost">₹50–80K</div></div>
+        <div class="phase-item"><div class="item-name">Digital Marketing + Social Media</div><div class="item-cost">₹2–3L</div></div>
+        <div class="phase-item"><div class="item-name">Working Capital Top-up</div><div class="item-cost">₹3–5L</div></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 4 — Scale to Break-Even</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px">300–600 subscribers, full oil mill utilization, APEDA export prep</div>
+        </div>
+        <div style="text-align:right">
+          <div class="phase-period">Months 12–24</div>
+          <div class="phase-cost">₹10–15L</div>
+        </div>
+      </div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="item-name">2nd Delivery Vehicle</div><div class="item-cost">₹5–8L</div></div>
+        <div class="phase-item"><div class="item-name">APEDA Export Certification</div><div class="item-cost">₹1–2L</div></div>
+        <div class="phase-item"><div class="item-name">Expand to Mushroom / Sundried (Phase 2)</div><div class="item-cost">₹4–6L</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-revenue" class="tab-content">
+    <div class="card">
+      <div class="card-title">📊 Revenue Projection by Stream</div>
+      <table class="rev-table">
+        <thead>
+          <tr><th>Stream</th><th class="amt">Year 1</th><th class="amt">Year 2</th><th class="amt">Year 3</th><th>Key Driver</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cold Pressed Oils</strong></td><td class="amt">₹18–28L</td><td class="amt">₹40–60L</td><td class="amt">₹60–80L</td><td style="font-size:11px">4 mills × 40L/day avg × ₹350/L blended</td></tr>
+          <tr><td><strong>Subscription Boxes</strong></td><td class="amt">₹3–8L</td><td class="amt">₹18–35L</td><td class="amt">₹36–60L</td><td style="font-size:11px">100 → 300 → 600 subscribers</td></tr>
+          <tr><td><strong>Millet Products</strong></td><td class="amt">₹3–6L</td><td class="amt">₹10–18L</td><td class="amt">₹18–30L</td><td style="font-size:11px">₹120 avg/kg branded millet flour</td></tr>
+          <tr><td><strong>A2 Ghee + Manure</strong></td><td class="amt">₹2–4L</td><td class="amt">₹6–12L</td><td class="amt">₹10–18L</td><td style="font-size:11px">Ghee ₹1,400–2,000/kg</td></tr>
+          <tr><td><strong>B2B / Walk-in</strong></td><td class="amt">₹2–5L</td><td class="amt">₹8–15L</td><td class="amt">₹10–15L</td><td style="font-size:11px">Restaurants, gyms, dieticians</td></tr>
+          <tr class="total"><td><strong>Total Revenue</strong></td><td class="amt"><strong>₹28–51L</strong></td><td class="amt"><strong>₹82–140L</strong></td><td class="amt"><strong>₹134–203L</strong></td><td style="font-size:11px;font-weight:700;color:#2d5a27">Y3: ₹1.3–2Cr</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">💸 Annual OpEx (Year 2)</div>
+        <table class="rev-table">
+          <thead><tr><th>Cost</th><th class="amt">Annual</th></tr></thead>
+          <tbody>
+            <tr><td>Payroll (8–10 people)</td><td class="amt">₹12–15L</td></tr>
+            <tr><td>Raw material (oilseeds, millets)</td><td class="amt">₹18–25L</td></tr>
+            <tr><td>Packaging + labels</td><td class="amt">₹5–8L</td></tr>
+            <tr><td>Fuel + transport</td><td class="amt">₹4–6L</td></tr>
+            <tr><td>City hub rent</td><td class="amt">₹3–4L</td></tr>
+            <tr><td>Electricity + utilities</td><td class="amt">₹3–5L</td></tr>
+            <tr><td>Marketing</td><td class="amt">₹3–5L</td></tr>
+            <tr class="total"><td><strong>Total OpEx</strong></td><td class="amt"><strong>₹48–68L</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">📈 Profitability Outlook</div>
+        <div class="summary-boxes">
+          <div class="sum-box sum-green"><div class="val">Month 18</div><div class="lbl">Break-even target</div></div>
+          <div class="sum-box sum-amber"><div class="val">38–50%</div><div class="lbl">Gross margin target</div></div>
+          <div class="sum-box sum-brown"><div class="val">₹35–75L</div><div class="lbl">Year 2–3 EBITDA</div></div>
+          <div class="sum-box sum-teal"><div class="val">3–4 yr</div><div class="lbl">Full ROI horizon</div></div>
+        </div>
+        <div class="note">After government subsidies (₹25–35L claimed), break-even could come as early as Month 14–16.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-team" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">👥 Farm Team (70km from Vizag)</div>
+        <div class="team-item"><div><div class="team-role">Farm Manager (live-in)</div><div class="team-count">General vegetable + cow experience</div></div><div class="team-salary">₹25–32K/mo</div></div>
+        <div class="team-item"><div><div class="team-role">Farm Helper (permanent)</div><div class="team-count">Assists manager daily</div></div><div class="team-salary">₹12–15K/mo</div></div>
+        <div class="team-item"><div><div class="team-role">Casual Farm Labor</div><div class="team-count">Harvest peaks only (3–4 days/month)</div></div><div class="team-salary">₹600–700/day</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🏙️ City Hub Team (Vizag)</div>
+        <div class="team-item"><div><div class="team-role">Processing Staff</div><div class="team-count">2 people — oil machines, packaging</div></div><div class="team-salary">₹12–15K/mo each</div></div>
+        <div class="team-item"><div><div class="team-role">Driver-cum-Delivery</div><div class="team-count">Farm runs + city delivery</div></div><div class="team-salary">₹18–22K/mo</div></div>
+        <div class="team-item"><div><div class="team-role">Delivery Boys (bikes)</div><div class="team-count">1–2 for last-mile apartments</div></div><div class="team-salary">₹12–15K/mo</div></div>
+        <div class="team-item"><div><div class="team-role">You (Founder)</div><div class="team-count">Strategy, sales, brand, oversight</div></div><div class="team-salary">—</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🗺️ Farm Layout — 12 Acres</div>
+      <div class="grid-3">
+        <div style="background:var(--green-pale);padding:12px;border-radius:7px;font-size:12px"><strong style="color:var(--green-dark);display:block;margin-bottom:4px">Zone A — Vegetables (6 ac)</strong>3 plots of 2 acres in rotation. Tomato, brinjal, okra, gourds, beans, leafy greens, drumstick, coriander.</div>
+        <div style="background:var(--amber-light);padding:12px;border-radius:7px;font-size:12px"><strong style="color:var(--amber);display:block;margin-bottom:4px">Zone B — Fruit Orchard (2.5 ac)</strong>Papaya, guava, lemon, sapota, pomegranate. Perennial, low maintenance, year-round yield.</div>
+        <div style="background:var(--brown-light);padding:12px;border-radius:7px;font-size:12px"><strong style="color:var(--brown);display:block;margin-bottom:4px">Zone C — Cow Unit (1.5 ac)</strong>Shed for 15 cows, biogas digester, vermicompost pits. Self-sustaining manure supply.</div>
+        <div style="background:var(--teal-light);padding:12px;border-radius:7px;font-size:12px"><strong style="color:var(--teal);display:block;margin-bottom:4px">Zone D — Fodder (1.5 ac)</strong>Napier grass + legume fodder. Self-sustaining cow feed — no external purchase.</div>
+        <div style="background:var(--grey);padding:12px;border-radius:7px;font-size:12px"><strong style="color:#555;display:block;margin-bottom:4px">Zone E — Infrastructure (0.5 ac)</strong>Staff quarters, tool shed, water storage tank, vehicle track, seed nursery (shade net).</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-compliance" class="tab-content">
+    <div class="card">
+      <div class="card-title">📋 Licenses — In Order of Priority</div>
+      <div class="compliance-item"><div class="comp-dot"></div><div><div class="comp-title">Udyam / MSME Registration</div><div class="comp-desc">Do this first — it unlocks PMFME, CGTMSE, SMAM and all other schemes. Free, online, takes 10 minutes on udyamregistration.gov.in.</div><div class="comp-cost">Free | Month 1</div></div></div>
+      <div class="compliance-item"><div class="comp-dot"></div><div><div class="comp-title">Company Registration (Pvt Ltd or LLP)</div><div class="comp-desc">Register business entity. Pvt Ltd preferred for credibility and investor readiness.</div><div class="comp-cost">₹15–25K | Month 1</div></div></div>
+      <div class="compliance-item"><div class="comp-dot"></div><div><div class="comp-title">GST Registration</div><div class="comp-desc">Enables input tax credit on machinery purchases. Fresh produce exempt; processed goods and oils attract 5–12% GST.</div><div class="comp-cost">Free | Month 1</div></div></div>
+      <div class="compliance-item"><div class="comp-dot"></div><div><div class="comp-title">FSSAI Central License</div><div class="comp-desc">Mandatory for food manufacturing, processing, and distribution. Apply for central license (turnover will exceed ₹20L quickly).</div><div class="comp-cost">₹10–15K/year | Month 1–2</div></div></div>
+      <div class="compliance-item"><div class="comp-dot"></div><div><div class="comp-title">Organic Certification — PGS-India (PKVY-funded)</div><div class="comp-desc">For domestic "organic" labelling. Free under PKVY scheme if you form a cluster of 20 farmers. Takes 1 year for full certification.</div><div class="comp-cost">₹0 under PKVY | Month 2–3</div></div></div>
+      <div class="compliance-item"><div class="comp-dot"></div><div><div class="comp-title">Trade Mark — "Annapoornafarams" brand</div><div class="comp-desc">Register under Class 29 (edible oils, dairy), 30 (flour, mixes), 31 (fresh produce). Protect brand before market launch.</div><div class="comp-cost">₹4,500/class + professional ₹15–25K | Month 2</div></div></div>
+      <div class="compliance-item"><div class="comp-dot"></div><div><div class="comp-title">AP Pollution Control Board NOC</div><div class="comp-desc">For city processing unit. Applies as Green Category (low-pollution food processing). Biogas unit needs separate consent.</div><div class="comp-cost">₹5–15K | Month 2–3</div></div></div>
+    </div>
+  </div>
+
+  <div id="tab-risks" class="tab-content">
+    <div class="card">
+      <div class="card-title">⚠️ Risks & Mitigation</div>
+      <div class="risk-item"><div class="risk-badge risk-high">HIGH</div><div class="risk-content"><div class="risk-title">Oilseed raw material price volatility</div><div class="risk-mit">Mitigation: Contract farming with 5–8 local oilseed farmers; maintain 6-week buffer stock; grow 1 acre groundnut on own land as partial hedge.</div></div></div>
+      <div class="risk-item"><div class="risk-badge risk-high">HIGH</div><div class="risk-content"><div class="risk-title">Slow subscriber adoption</div><div class="risk-mit">Mitigation: Start with 2–3 pilot RWA societies; offer free first week; build WhatsApp community group; referral "1 month free" program.</div></div></div>
+      <div class="risk-item"><div class="risk-badge risk-med">MEDIUM</div><div class="risk-content"><div class="risk-title">Farm Manager reliability (key person risk)</div><div class="risk-mit">Mitigation: Good salary + accommodation + annual bonus tied to farm output. Document SOPs. Train farm helper as backup. Monthly performance review via CCTV + output data.</div></div></div>
+      <div class="risk-item"><div class="risk-badge risk-med">MEDIUM</div><div class="risk-content"><div class="risk-title">Vegetable crop failure (weather/pest)</div><div class="risk-mit">Mitigation: PMFBY crop insurance (1.5–2% premium). Grow 8–10 varieties — not all fail at once. Source supplement from local trusted farmers when needed — subscription box never misses delivery.</div></div></div>
+      <div class="risk-item"><div class="risk-badge risk-med">MEDIUM</div><div class="risk-content"><div class="risk-title">Cold chain / delivery reliability in Vizag heat</div><div class="risk-mit">Mitigation: Early morning delivery (5–9 AM); insulated cold boxes; 3-ton cold storage at city hub as buffer; electric bikes for short distances.</div></div></div>
+      <div class="risk-item"><div class="risk-badge risk-low">LOW</div><div class="risk-content"><div class="risk-title">Government subsidy delays</div><div class="risk-mit">Mitigation: Design business to be viable even without subsidies. Subsidies are a bonus, not a dependency. Fund capex from own capital + bank loan first; subsidies reduce the loan burden over time.</div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

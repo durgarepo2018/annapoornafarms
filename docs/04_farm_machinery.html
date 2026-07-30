@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapoornafarams — Farm Mechanization Plan</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f4ef; color: #2d2a26; font-size: 14px; }
+:root {
+  --gd:#2d5a27;--gm:#4a8c42;--gp:#e8f5e4;
+  --am:#c47c1a;--al:#fdf3e0;
+  --br:#6b4226;--bl:#f5ede6;
+  --te:#1a7a6e;--tl:#e0f5f2;
+  --bu:#1a5fa8;--bul:#e3eef8;
+  --re:#b53a2f;--rl:#fdecea;
+  --gr:#f0ece6;--bo:#ddd5c8;--mu:#7a7060;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+.hdr { background: var(--gd); color: white; border-radius: 12px; padding: 16px 22px; margin-bottom: 14px; }
+.hdr h1 { font-size: 17px; font-weight: 800; }
+.hdr .sub { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+.card { background: white; border-radius: 10px; border: 1.5px solid var(--bo); padding: 16px 18px; margin-bottom: 12px; }
+.ct { font-size: 13px; font-weight: 700; color: var(--gd); margin-bottom: 12px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:620px){.g2{grid-template-columns:1fr}}
+.note { background: var(--al); border-left: 3px solid var(--am); border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: 11.5px; color: #5a4010; margin-top: 8px; }
+.note strong { color: var(--am); }
+.hl { background: var(--gp); border: 1.5px solid var(--gm); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: #2d3a2a; line-height: 1.65; }
+.hl strong { color: var(--gd); }
+.machines { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media(max-width:680px){.machines{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.machines{grid-template-columns:1fr}}
+.mc { border-radius: 9px; padding: 13px 14px; border: 1.5px solid var(--bo); background: white; }
+.mc-icon { font-size: 26px; margin-bottom: 6px; }
+.mc-name { font-size: 13px; font-weight: 800; color: #2d2a26; margin-bottom: 2px; }
+.mc-model { font-size: 10.5px; color: var(--mu); margin-bottom: 7px; }
+.mc-cost { font-size: 13px; font-weight: 700; color: var(--am); margin-bottom: 6px; }
+.mc-replaces { font-size: 11px; background: var(--gp); border-radius: 5px; padding: 4px 8px; color: var(--gd); margin-bottom: 5px; }
+.mc-replaces strong { font-weight: 700; }
+.mc-saves { font-size: 11px; color: var(--te); font-weight: 600; }
+.mc-use { font-size: 11.5px; color: var(--mu); line-height: 1.5; margin-top: 5px; }
+.mtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mtable th { background: var(--gd); color: white; padding: 7px 9px; text-align: left; font-size: 11px; }
+.mtable td { padding: 6px 9px; border-bottom: 1px solid var(--bo); vertical-align: top; }
+.mtable tr:last-child td { border-bottom: none; }
+.mtable tr:nth-child(even) td { background: var(--gr); }
+.mtable .tot td { background: var(--gp); font-weight: 700; color: var(--gd); }
+.r { text-align: right; }
+.crew-before { background: var(--rl); border-radius: 7px; padding: 10px; font-size: 12px; line-height: 1.7; }
+.crew-after  { background: var(--gp); border-radius: 7px; padding: 10px; font-size: 12px; line-height: 1.7; }
+.stat-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.stat { background: white; border: 1.5px solid var(--bo); border-radius: 9px; padding: 10px 14px; flex: 1; min-width: 100px; text-align: center; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--gd); }
+.stat-l { font-size: 10.5px; color: var(--mu); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr">
+  <h1>🚜 Farm Mechanization Plan — 12 Acres, Vizag</h1>
+  <div class="sub">Small machines replace daily labor · Farm Manager + 1 helper runs 12 acres · You monitor from Vizag city</div>
+</div>
+
+<div class="hl">
+  <strong>Goal:</strong> Your Farm Manager + 1 permanent helper should run 12 acres — not 5–6 daily laborers. The right set of small machines (₹9–14L investment, ₹5.5–8L after subsidies) saves ₹20–27K/month in daily wage labor. They pay for themselves in 2.5–3 years, and the farm becomes reliable and consistent — no dependency on daily wage availability.
+</div>
+
+<div class="stat-row">
+  <div class="stat"><div class="stat-v">₹9–14L</div><div class="stat-l">Total investment</div></div>
+  <div class="stat"><div class="stat-v">₹5.5–8L</div><div class="stat-l">After subsidies (40% off)</div></div>
+  <div class="stat"><div class="stat-v">₹2.4–3L</div><div class="stat-l">Annual labor saved</div></div>
+  <div class="stat"><div class="stat-v">2.5–3 yr</div><div class="stat-l">Payback period</div></div>
+  <div class="stat"><div class="stat-v">8 → 3</div><div class="stat-l">Workers needed (peak)</div></div>
+</div>
+
+<div class="card">
+  <div class="ct">⚙️ Equipment List — What to Buy, What It Replaces</div>
+  <div class="machines">
+    <div class="mc">
+      <div class="mc-icon">🚜</div>
+      <div class="mc-name">Compact Mini Tractor</div>
+      <div class="mc-model">20–25 HP · Mahindra JIVO / VST Shakti / Kubota B-series</div>
+      <div class="mc-cost">₹4.5–6.5L (₹2.5–4L after SMAM subsidy)</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> 4–5 laborers for land prep &amp; transport</div>
+      <div class="mc-saves">Saves ₹8–10K/month in wages</div>
+      <div class="mc-use">Core machine. Does: ploughing, tilling, bed making, inter-row weeding (with attachment), hauling harvest to road. 12 acres is ideal size for 20–25 HP — not too big, easy to maneuver in vegetable rows.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">🔧</div>
+      <div class="mc-name">Rotavator + Inter-Row Weeder</div>
+      <div class="mc-model">Attachments for mini tractor · 3-point linkage</div>
+      <div class="mc-cost">₹70K–1.2L (₹35–60K after subsidy)</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> 3–4 laborers manual hoeing and tilling</div>
+      <div class="mc-saves">Saves ₹5–6K/month</div>
+      <div class="mc-use">Rotavator: breaks and mixes soil before planting. Inter-row weeder: runs between vegetable rows mechanically — biggest single labor saver in vegetable farming. One person on tractor = 4 manual weeders.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">🌿</div>
+      <div class="mc-name">Walk-Behind Power Weeder</div>
+      <div class="mc-model">2-wheel · 5–7 HP diesel · VST / Kamco</div>
+      <div class="mc-cost">₹80K–1.1L (₹40–55K after subsidy)</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> 2–3 laborers for hand weeding</div>
+      <div class="mc-saves">Saves ₹4–5K/month</div>
+      <div class="mc-use">Use where tractor is too wide — between narrowly spaced leafy greens, coriander, methi rows. Also works in fruit orchard between trees. Essential companion to the tractor for vegetable farming.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">✂️</div>
+      <div class="mc-name">Battery Brush Cutter × 2</div>
+      <div class="mc-model">Battery-operated · Honda / Makita / Husqvarna</div>
+      <div class="mc-cost">₹18–28K each · Total ₹36–56K (₹18–28K after subsidy)</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> 3–4 manual grass cutters</div>
+      <div class="mc-saves">Saves ₹3–4K/month</div>
+      <div class="mc-use">Cut grass around fruit trees, farm roads, cow fences, fodder areas. One person with brush cutter = 4 people with sickle. Get 2 — always have one working. Battery type: no fuel mixing, less maintenance, quieter.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">💧</div>
+      <div class="mc-name">Battery Power Sprayer × 2</div>
+      <div class="mc-model">16L tank · Knapsack · No manual pumping</div>
+      <div class="mc-cost">₹8–12K each · Total ₹16–24K (₹8–12K after subsidy)</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> 2 manual sprayers</div>
+      <div class="mc-saves">Saves ₹2–3K/month</div>
+      <div class="mc-use">Battery-operated — no hand pumping. 1 charge covers 3–4 acres. Use for neem oil spray, foliar nutrition, calcium on fruiting crops. Spray every 10–14 days for organic farming. Battery = 3× faster than hand pump.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">⚡</div>
+      <div class="mc-name">Solar Electric Fence</div>
+      <div class="mc-model">Solar energizer · Full 12-acre perimeter</div>
+      <div class="mc-cost">₹1–1.8L (₹30–70K after NHM subsidy)</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> Night watchman + crop loss from animals</div>
+      <div class="mc-saves">Saves ₹5–8K/month + prevents ₹3–5L/yr crop loss</div>
+      <div class="mc-use">Critical in AP rural areas — wild boar, monkeys, stray cattle destroy vegetable crops overnight. One bad night = month's harvest lost. Solar fence runs 24/7 at zero electricity cost. Highest ROI item on this list.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">🚛</div>
+      <div class="mc-name">Tractor Trolley (1-ton)</div>
+      <div class="mc-model">Attaches to mini tractor</div>
+      <div class="mc-cost">₹50–80K</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> Manual head-loading of harvest</div>
+      <div class="mc-saves">Saves ₹2–3K/month</div>
+      <div class="mc-use">Haul vegetables from field to gate, move manure shed to fields, carry input bags. Simple but essential — eliminates back-breaking manual carrying. One tractor round = what 6 head-loaders do in an hour.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">🌱</div>
+      <div class="mc-name">Shade Net Nursery</div>
+      <div class="mc-model">Pro-tray system + 30% shade net structure</div>
+      <div class="mc-cost">₹40–70K (50% NHM subsidy available)</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> Buying seedlings from market</div>
+      <div class="mc-saves">Saves ₹20–30K/year on seedlings</div>
+      <div class="mc-use">Grow your own seedlings — tomato, brinjal, chilli, leafy greens. Farm manager does this. Own nursery = full control over planting schedule + healthier disease-free plants + organic from Day 1.</div>
+    </div>
+    <div class="mc">
+      <div class="mc-icon">🔌</div>
+      <div class="mc-name">Solar Water Pump (2 HP)</div>
+      <div class="mc-model">For drip system · APEPDCL approved</div>
+      <div class="mc-cost">₹8–20K after 90% PM-KUSUM subsidy</div>
+      <div class="mc-replaces"><strong>Replaces:</strong> Electric grid pump (₹3–5K/month electricity)</div>
+      <div class="mc-saves">Saves ₹3–5K/month electricity</div>
+      <div class="mc-use">Powers drip irrigation using solar — completely free to run after setup. AP government + APEPDCL offer up to 90% subsidy under PM-KUSUM. Apply Month 1 — actual cost to you as low as ₹8,000.</div>
+    </div>
+  </div>
+</div>
+
+<div class="g2">
+  <div class="card">
+    <div class="ct">👷 Farm Team: Before vs After Machines</div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--re);margin-bottom:5px">Without Machines</div>
+      <div class="crew-before">
+        Farm Manager (1) + Daily wage workers (5–8 on busy days)<br>
+        Monthly labor bill: <strong>₹45–65K</strong><br>
+        <em style="color:var(--re)">Workers don't show up on monsoon days, festivals — harvest missed, weeds grow, crops lost.</em>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--gd);margin-bottom:5px">With Machines</div>
+      <div class="crew-after">
+        Farm Manager (1) + 1 permanent helper + 1–2 casual at harvest peaks only<br>
+        Monthly labor bill: <strong>₹28–38K</strong><br>
+        <em style="color:var(--gd)">Consistent operations regardless of weather. Farm runs on schedule.</em>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">💰 Investment vs Savings</div>
+    <table class="mtable">
+      <thead><tr><th>Equipment</th><th class="r">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Mini Tractor (20–25 HP)</td><td class="r">₹4.5–6.5L</td></tr>
+        <tr><td>Rotavator + Weeder attachments</td><td class="r">₹70K–1.2L</td></tr>
+        <tr><td>Walk-Behind Power Weeder</td><td class="r">₹80K–1.1L</td></tr>
+        <tr><td>2× Battery Brush Cutters</td><td class="r">₹36–56K</td></tr>
+        <tr><td>2× Battery Sprayers</td><td class="r">₹16–24K</td></tr>
+        <tr><td>Solar Electric Fence</td><td class="r">₹1–1.8L</td></tr>
+        <tr><td>Tractor Trolley</td><td class="r">₹50–80K</td></tr>
+        <tr><td>Shade Net Nursery</td><td class="r">₹40–70K</td></tr>
+        <tr><td>Solar Water Pump</td><td class="r">₹8–20K</td></tr>
+        <tr class="tot"><td><strong>Total</strong></td><td class="r"><strong>₹9–14L</strong></td></tr>
+        <tr class="tot"><td><strong>After subsidies (~40% off)</strong></td><td class="r"><strong>₹5.5–8L</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:10px"><strong>Annual savings:</strong> Labor ₹2.4–3.2L + crop loss prevention ₹3–5L + electricity ₹36–60K = <strong>₹6–9L/year</strong>. Machines pay for themselves in under 2 years when crop loss is included.</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="ct">📋 What One Farm Manager Can Do Alone With These Machines</div>
+  <table class="mtable">
+    <thead><tr><th>Task</th><th>Machine</th><th>Time (12 acres)</th><th>Without Machine</th></tr></thead>
+    <tbody>
+      <tr><td>Ploughing + bed preparation</td><td>Mini tractor + rotavator</td><td>1.5–2 days</td><td>8–10 workers, 4–5 days</td></tr>
+      <tr><td>Weeding between crop rows</td><td>Tractor weeder + power weeder</td><td>2–3 days/cycle</td><td>6–8 workers, 5–6 days</td></tr>
+      <tr><td>Grass cutting (orchard + roads)</td><td>2× battery brush cutters</td><td>1 day/week</td><td>4 workers, 2 days</td></tr>
+      <tr><td>Neem / foliar spraying</td><td>2× battery sprayers</td><td>Half day (2 people)</td><td>4 workers, full day</td></tr>
+      <tr><td>Harvest transport to gate</td><td>Tractor trolley</td><td>2–3 hours</td><td>5–6 head-loaders, half day</td></tr>
+      <tr><td>Irrigation</td><td>Solar pump + auto drip timer</td><td>0 – set once</td><td>2 workers, 3 hrs/day</td></tr>
+      <tr><td>Night animal protection</td><td>Solar electric fence</td><td>0 – automatic</td><td>1 night watchman, every night</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <div class="ct">🏛️ Government Subsidies on Machinery — Apply Before You Buy</div>
+  <table class="mtable">
+    <thead><tr><th>Equipment</th><th>Scheme</th><th>Subsidy %</th><th class="r">Effective Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Mini Tractor (up to 40 HP)</td><td>SMAM (Sub-Mission on Agri Mechanization)</td><td>25–50%</td><td class="r">₹2.5–4L instead of ₹5–6.5L</td></tr>
+      <tr><td>Power Weeder</td><td>SMAM / AP Agri Dept</td><td>40–50%</td><td class="r">₹40–55K instead of ₹80K–1.1L</td></tr>
+      <tr><td>Brush Cutter / Sprayer</td><td>SMAM / Horticulture Dept</td><td>40–50%</td><td class="r">₹10–15K each instead of ₹20–28K</td></tr>
+      <tr><td>Solar Water Pump</td><td>PM-KUSUM (Component B)</td><td>Up to 90%</td><td class="r">₹8–15K instead of ₹60K–1L</td></tr>
+      <tr><td>Solar Electric Fence</td><td>NHM / AP Horticulture Dept</td><td>50–75%</td><td class="r">₹30–70K instead of ₹1–1.8L</td></tr>
+      <tr><td>Shade Net Nursery</td><td>NHM</td><td>50%</td><td class="r">₹20–35K instead of ₹40–70K</td></tr>
+      <tr class="tot"><td><strong>Total After Subsidies</strong></td><td></td><td><strong>~40% avg</strong></td><td class="r"><strong>₹5.5–8L instead of ₹9–14L</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Critical rule:</strong> For SMAM — get written approval BEFORE purchasing any equipment. Buy from empanelled dealer only. Subsidy is DBT (direct bank transfer) after purchase proof. Visit District Agriculture Officer (DAO) Vizag in Month 1.</div>
+</div>
+
+</div>
+</body>
+</html>
